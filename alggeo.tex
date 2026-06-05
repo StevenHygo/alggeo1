@@ -1,0 +1,1621 @@
+\documentclass[11pt]{amsart}
+\synctex=1
+\usepackage{amsmath, amsthm, amssymb, appendix, bm, graphicx, hyperref, mathrsfs, tikz-cd,tikz,indentfirst}
+\usepackage{url, amssymb,setspace,fontenc, comment}
+\usepackage{fullpage} 
+\usepackage{enumerate}
+\usepackage{verbatim}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}{Example}
+
+\numberwithin{equation}{section}
+%\renewcommand{\proofname}{Solution}
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\quash}[1]{}
+\newcommand{\mk}[1]{{\color{blue} \sf $\clubsuit\clubsuit\clubsuit$ Xiecheng Nie: [#1]}}
+
+\AtEndDocument{\bigskip{\footnotesize
+
+\textsc{Xiecheng Nie, School of Mathematics, Harbin Institute of Technology.} \par
+\textit{E-mail address}: \texttt{XieCheng.Nie@outlook.com} \par
+}}
+
+\title{\textbf{Algebraic Geometry}}
+\author{Xiecheng Nie}
+\date{\today}
+
+\begin{document}
+\begin{abstract}
+    This is mainly about the solution to Hartshorne's book \emph{Algebraic Geometry}.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\part{Varieties}
+\section{Affine Varieties}
+\subsection{Remarks on contexts}
+\begin{enumerate}[(1)]
+    \item We have $V(\mathfrak{a})\cup V(\mathfrak{b})=V(\mathfrak{a}\mathfrak{b})=V(\mathfrak{a}\cap \mathfrak{b})$. Since $rad(\mathfrak{a}\mathfrak{b})=rad(\mathfrak{a}\cap \mathfrak{b})$.
+    \item In the proof of $\mathrm{dim}\ Y=\mathrm{dim}\ \overline{Y}$ when $Y$ is a quasi-affine variety, we do use the property of variety because
+    we need to compute the dimension from a certain maximal chain. 
+    \item Proof of Proposition 1.12A: If $A$ is a noetherian domain and a unique factorization domain, and suppose $\mathfrak{p}$ is a prime ideal of 
+    height 1, for any nonzero element in $\mathfrak{p}$, it factors into product of irreducible elements $f_1\cdots f_n$, which are also prime elements. So, 
+    $f_i\in \mathfrak{p}$ for some $i$, but $\mathfrak{p}$ is height 1, so $\mathfrak{p}=(f_i)$.
+
+    On the other hand, suppose every prime of height 1 is principal, then for any irreducible element $f$, the minimal prime ideal $\mathfrak{p}$ contianing
+    $f$ has height 1, which is also principal, so $(f)=\mathfrak{p}$ and $f$ is prime. 
+\end{enumerate} 
+
+\subsection{Solution to exercises}
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $A(Y)=k[x,y]/(y-x^2)\simeq k[x]$
+        \item $A(Z)=k[x,y]/(xy-1)\simeq k[x]_{(x)}$
+        \item $f$ can be viewed as a polynomial of $y$ with coefficients in $k[x]$, which is irreducible, and we can first assume it of degree 2 in $y$
+        otherwise we change $x$ to $y$. Then we can reduce it to the form $y^2=ax^2+bx+c$, since it is irreducible, $a=0$, thus it is the first case. 
+        Next, if it is not a polynomial of degree 2 in either $x$ or $y$, it can be reduced to $xy=1$ by change of variable, which is the second case. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    $I(Y)=(y-x^2,z-x^3)$ and $A(Y)=k[x,y,z]/(y-x^2,z-x^3)\simeq k[x,x^2,x^3]\simeq k[x]$, which is integral. So it is an affine variety of dimension 1.
+\end{problem}
+
+\begin{problem}
+    Solve the zeros of the ideal, and we find that $Y=\{(0,0,z)\vert z\in k\}\cup \{(0,y,0)\vert y\in k\}\cup \{(x,y,1)\vert y=x^2\}$, which 
+    are irreducible closed sets. The prime ideals are $(x,y)$, $(x,z)$, $(y-x^2, z-1)$ respectively.
+\end{problem}
+
+\begin{problem}
+    $V(x-y)$ is closed in $\mathbb{A} _2$ but not closed in the product topology. We need to add the condition that $k$ is infinite!
+\end{problem}
+
+\begin{problem}
+    For any algebraic set $Y$ in $\mathbb{A} ^n$, its affine coordinate ring is $k[x_1,\cdots, x_n]/I(Y)$, where the $I(Y)$ is radical. So the ring 
+    is a finitely generated reduced $k$-algebra. Conversely, any finitely generated reduced $k$-algebra can be written in the form $k[x_1,\cdots, x_n]/I$
+    for some $n$ and radical ideal $I$, let $V(I)$ be the algebraic set. 
+\end{problem}
+
+\begin{problem}
+    Since every two non-empty open sets intersect, the open sets are dense. If $U=(V_1\cap U)\cup (V_2\cap U)$ for some closed set $V_1,V_2\in X$, 
+    then $Z_i=(X\setminus U)\cup (U\cap V_1)=X\setminus (U\setminus V_i)$ is closed and $Z_1\cup Z_2=X$, so we can assume $Z_1=X$, and thus $U\subseteq V_1$.
+
+    Suppose $\overline{Y}=V_1\cup V_2$ with two closed subsets of $X$, then $Y\cap V_1$ and $Y\cap V_2$ are closed subsets of $Y$ whose union is 
+    $Y$, so we assume $V_1\cap Y=Y$, then $\overline{Y}=V_1$.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item (i)$\Rightarrow$(ii): for any descending chain of closed sets in the non-empty family of closed set, it stabilizes at finite term and therefore has a minimal element. By 
+        Zorn's lemma, the set has a minimal element. (ii)$\Rightarrow $(i), for any descending chain of closed sets $Y_1\supseteq Y_2\supseteq \cdots $, we consider the non-empty set 
+        consisting of all these closed sets in the chain. Then, there is a minimal element, so there is an integer $n$ such that $Y_n$ is minimal, 
+        and $Y_i=Y_n$ for all $i>n$. The proof of the equivalence of last two statement is similar by taking complements.
+        \item For any open cover $\{U_i\}_i$ of $X$, consider the chain $U_{i_0}\subseteq U_{i_0}\cup U_{i_1}\subseteq \cdots $, which will 
+        stabilize at finite term because $X$ is noetherian, so the term gives a finite cover of $X$. 
+        \item For any set $V\subseteq X$, and any chain of closed subsets $V_1\cap V \supseteq V_2\cap V\supseteq \cdots$ where $V_i$ is a closed
+        subset of $X$, so $V_1\subseteq V_2\subseteq \cdots$. But $X$is noetherian, the chain stabilizes, so does the chain in $V$.
+        \item We first fix any point $x$, and for any other point, choose an open neighbourhood not intersecting some 
+        neighbourhood of $x$ because $X$ is Hausdorff. These open sets form an open cover of $X\setminus x$, which is quasi-compact. So finite of 
+        them cover $X\setminus x$, but they do not interset an open neighbourhood of $x$ because they are finite. So, $x$ has an open neighbourhood
+        not containing any other point. $X$ is discrete, and quasi-compact, thus finite. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Let $Y=V(\mathfrak{p})$ for some prime ideal $\mathfrak{p}$ and $H=V(f)$ for some irreducible polynomial $f$, also, $(f)\nsubseteq \mathfrak{p}$.
+    Then $Y\cap H=V(\mathfrak{p}+f)$. Since $\mathrm{dim}\ Y=\mathrm{dim}\ k[x_1,\ldots, x_n]/\mathfrak{p}$. 
+    If image of $f$ in $A(Y)$ is a unit, then $(f)+\mathfrak{p}=(1)$, so $Y\cap H=\emptyset $. If image of $f$ is not unit, then the minimal prime ideal 
+    containing it is height 1 in $A(Y)$. Since every irreducible component corresponding to minimal ideal, the dimension of irreducible component
+    is $\mathrm{dim}\ Y-1$. 
+\end{problem}
+
+\begin{problem}
+    Suppose $\mathfrak{a}$ is generated by $f_1, \ldots, f_r$, then by the above problem, the dimension of irreducible component of $V(f_1)$ has dimension 
+    $\geqslant n-1$, then by induction, $V(\mathfrak{a})$ has dimension $\geqslant n-r$. We can also derive the conclusion by compute the transcendental degree.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item For any chain of irreducible closed subsets $Y_0\subseteq Y_1\subseteq \cdots$ in $Y$, its closure $\overline{Y_0}\subseteq \overline{Y_1}\subseteq \cdots$
+        is also a chain of distinct irreducible closed subsets in $X$. So $\mathrm{dim}\ Y \leqslant \mathrm{dim}\ X$.
+        \item Take a maximal chain of irreducible closed subset $Y_0\subseteq Y_1\subseteq \cdots$ in $X$, and since $\{U_i\}$ is an open cover and $Y_0$ is a closed point. 
+        There is an open set $U_n$ containing $Y_0$, so $Y_0\subseteq Y_1\cap U \subseteq \cdots$ is also a chain of distinct irreducible closed subsets in 
+        $U_n$ because the closure of $Y_i\cap U$ is $Y_i$. So $\mathrm{dim}\ Y \leqslant \mathrm{dim}\ U_n \leqslant \mathrm{dim}\ Y$, and $\mathrm{dim}\ Y =\sup \dim \ U_i$. 
+        \item Let $R$ be a discrete valuation ring, and $X=\mathrm{Spec}\ R$. It consists of two points, and one is closed, so dimension of the
+        other point is 0, but dimension of $R$ is 1. 
+        \item Since $\dim Y \leqslant \dim X$, we have a maximal chain of irreducible closed subsets $Y_0\subseteq Y_1\subseteq \cdots \subseteq Y_n$ in $Y$, 
+        since $Y$ is closed, they are also a chain of irreducible closed subsets in $X$. But $X$ is irreducible, so add $X$ in the last term will
+        give a longer chain if $Y\neq X$.
+        \item Let $X$ be the set of positive integers and closed sets be $\{1,\ldots, n\}$ for some $n$. Also, there is a noetherian ring of infinite dimension, see Nagata's example.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    First show that it is a closed set, consider $V(xz-y^2,x^2y-z^2,x^3-yz)$. We have $Y\subseteq V$, and for any element in $V$,
+    if it is not $(0,0,0)$, we let $a=y/x$ and $b=z/x$, then $x=a^{3}, y=a^{4}, z=a^{5}$. So $V\subseteq Y$.
+    Note that $A(Y)\simeq k[t^4,t^5,t^6]$ is integral and of dimension 1, so $I(Y)$ is prime and of height 2.
+    
+    To show that it can not be generated by two elements, we note that no homogeneous part of degree 0 and 1 occurs in the polynomials of $I(Y)$.
+    Also, possible homogeneous parts of degree 2 are $xz-y^2,z^2,yz$, which are linearly independent. So there are at least three generators.
+\end{problem}
+
+\begin{problem}
+    $f=x^2(x+1)^2+y^2(y+1)^2$.
+\end{problem}
+
+
+
+
+\section{Projective varieties}
+\subsection{Remarks on contexts}
+
+
+\subsection{Solution to exercises}
+
+\begin{problem}
+    
+\end{problem}
+
+\section{Morphisms}
+
+\section{Rational Maps}
+
+\section{Nonsingular Varieties}
+
+\section{Nonsingular Curves}
+ 
+\section{Intersections in Projective Space}
+
+
+
+
+
+\part{Schemes}
+\setcounter{section}{0}
+\section{Sheaves}
+\subsection{Remarks on contexts}
+\begin{enumerate}
+    \item The two definitions of presheaf in the book are not consistent. 
+    The definition of a presheaf $\mathcal{F} $over a category $\mathcal{C}$ on a topological space $X$
+    is a contravariant functor from $\mathfrak{Top}(X)$ to $\mathcal{C} $, where the $\mathfrak{Top}(X)$ is the category whose objects are open sets of $X$ and 
+    morphisms are inclusions.
+    The other definition requires that $\mathcal{F}(\emptyset )=*$ (0 when $\mathcal{C} $ is the category of abelian groups). This requirement is not 
+    necessary, although there is no harm dealing only with presheaf with this property.
+    
+
+    However, when $\mathcal{F} $ is a sheaf, it automatically satisfies the requirement. Since $\mathcal{F} (\emptyset)=eq(\prod _{\emptyset}\rightrightarrows \prod _{\emptyset})$,
+    and note that empty product of objects is terminal. In other words, $\mathcal{F} $ preserves the terminal object.
+
+    \item An equivalent definition of sheaf: Let $\mathcal{F} $ be a presheaf on $X$, $\mathcal{F} $ is a sheaf if $\mathcal{F} (U)$ is the equalizer of the following
+    diagram for all open cover $\mathcal{U}={U_{\alpha}}$ of any open set $U$: $\prod _{\alpha} \mathcal{F}(U_{\alpha}) \rightrightarrows \prod_{\alpha, \beta}\mathcal{F}(U_\alpha \cap U_\beta)$, 
+    where the pair of arrows are $res_{U_{\alpha},U_\alpha \cap U_\beta}$ and $res_{U_{\beta},U_\alpha \cap U_\beta}$.
+    
+    \item Having isomorphic stalks do not mean isomorphic sheaf.
+\end{enumerate}
+
+\subsection{Solution to exercises}
+\begin{problem}
+    We can either check the universal property of sheafification or use the construction of sheafification. Let the constant presheaf be $\mathcal{A} ^{'}$, the 
+    sheafification $\mathcal{A} ^{'+}$ of it is the set of functions $s:U\rightarrow \coprod _{p\in U}\mathcal{A} ^{'}_p$ such that for each $p\in U$,
+    $s(p)\in \mathcal{A} ^{'}_p$, and for each $p\in U$, there is a neighbourhood $V \subseteq  U$ and $t\in \mathcal{A} ^{'}(V)$ such that for all $q\in V$, $t_q=s(q)$.
+    So $s$ is a constant function in an open neighbourhood of $p$. Since $A$ is equipped with discrete topology, $s$ is a continuous function on $U$. Now with the usual restriction map,
+    this sheaf is the constant sheaf.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item For any $s_p\in (\mathrm{ker}\ \phi)_p$, choose a representative $(U,s)$ of it. So $\phi_U(s)=0$, and since $\phi_p(s_p)=\phi_U(s)_p=0$, we get $s_p\in \mathrm{ker}\ \phi_p$.
+        On the other hand, for any $s_p\in \mathrm{\ker} \ \phi_p$, take $(V,s)$ as a representative. Then $\phi_V(s)_p=0$, now there is an open set $W \subseteq V$ such that $\phi_V(s)\vert _W=0$, 
+        which means that $\phi_W(s\vert_W)=0$. So $s_p=(W,s\vert_W) \in (\mathrm{ker}\ \phi)_p$.
+
+
+        By definition, $\mathrm{im} \ \phi$ is the sheafification of the presheaf image given by $U\mapsto \mathrm{im}\ \phi_U$. Since sheafification preserves stalks, $(\mathrm{im}\ \phi)_p=(\mathrm{presheaf\ im}\ \phi)_p$.
+        For any $(U, s) \in \mathrm{im}\ \phi_p$, there exists $(V,t) \in \mathcal{F} _p$ such that $\phi_p(t_p)=s_p$. Thus, there is 
+        an open set $W \subseteq U \cap V$ such that $\phi_W(t\vert_W)=s\vert_W$, so $(U,s) \in (\mathrm{presheaf \ im} \ \phi)_p$.
+        For any $(V,s) \in (\mathrm{presheaf \ im} \ \phi)_p$, we can find $(V,t)$ making $\phi_V(t)=s$, so $\phi_p(t_p)=s_p$ and $t_p \in \mathrm{im}\ \phi_p$.
+        So $(\mathrm{im}\ \phi)_p=(\mathrm{presheaf\ im}\ \phi)_p=\mathrm{im}\ \phi_p$.
+
+        \item $\phi$ is injective $\Leftrightarrow $ $\mathrm{ker}\ \phi=0$ $\Leftrightarrow$ $(\mathrm{ker}\ \phi)_p=\mathrm{ker}\ \phi_p=0$ $\Leftrightarrow$ $\phi_p$ is injective for all $p$.
+        Similarly, $\phi_p$ is surjective $\Leftrightarrow $ $\mathrm{im} \ \phi=\mathcal{G} $ $\Leftrightarrow$ $(\mathrm{im}\ \phi)_p=\mathrm{im}\ \phi_p=\mathcal{G}_p$ $\Leftrightarrow$ $\phi_p$ is surjective for every $p$.
+        
+        \item A sequence is exact $\Leftrightarrow $ $\mathrm{im}\ \phi^{i-1}=\mathrm{ker} \ \phi^i$ $\Leftrightarrow $ $(\mathrm{im}\ \phi^{i-1})_p=(\mathrm{ker} \ \phi^i)_p$ $\Leftrightarrow $
+        $\mathrm{im}\ \phi^{i-1}_p=\mathrm{ker} \ \phi^i_p$ for every $p$. 
+        \begin{comment}
+            If it is exact, then $im(\phi^{i-1})_p=ker(\phi^i)_p$, by the discussion above $im(\phi^{i-1}_p)=ker(\phi^i_p)$.
+        So the corresponding sequence on the stalks are exact. On the other hand, assume $im(\phi^{i-1}_p)=ker(\phi^i_p)$. $im(\phi^{i-1})$, $ker(\phi^i)$ are subsheaves of $\mathcal{F} ^i$.
+        Now the problem becomes that whether two subsheaves with same stalk equal. Here the same means same as subset of stalks of $\mathcal{F} ^i$, and being equal is more than being isomorphic.
+        For any $s\in ker(\phi^i)_{U}$, we have $(U,s)=s_p\in im(\phi^{i-1})_p$, then there exists a neighbourhood $V_p$ of $p$ and $(V_p,t^p)=t^p_p=s_p$, $t^p_p\in ker(\phi^i)_p$. 
+        So there is a smaller neighbourhood $W_p \subset U_p\cap V_p$ such that $s^p\mid _W=t^q\mid_W$. 
+        For $W_p \cap W_q$, $t^p$ and $t^q$ agree on it because they both equal to $s$ with restriction on it. So there exists a $t\in ker(\phi^i)_U$ and $t=s$. 
+        Thus, $im(\phi^{i-1})_U=ker(\phi^i)_U$ for any open set $U$, so they are the same sheaf. 
+        \end{comment}
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item  $\phi $ is surjective $\Leftrightarrow $ $\phi_p$ is surjective for every $p$ $\Leftrightarrow$ for any $t\in \mathcal{G} (U)$, 
+        there is an open neighbourhood $U_p$ for each $p$ and $s \in \mathcal{F} (U_p)$ such that $\phi_U(s)=t \vert_{U_p}$, which is equivalent 
+        to the description in the texts.
+
+        \item Examples: (1)Let $X=S^1$, $\mathcal{F} $ be real valued continuous functions on $X$ and $\mathcal{G} $ be $\mathbb{R} /\mathbb{Z} $ valued continuous functions on $X$.
+        Then the map $\mathcal{G} $ to $\mathcal{F} $ is locally surjective, but not surjective in general since $H^1(S^1)=\mathbb{Z} $.
+        (2)Take two non-isomorphic line bundle on a topological space with isomorphic stalk like Möbius band and trivial bundle, and let the sheaf be the sheaf of sections respectively.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item The map $\phi^+$ is induced by the universal property: we already have a new map $\mathcal{F} \to \mathcal{G} \to \mathcal{G} ^+$, thus we get a map $\phi^+: \mathcal{F}^+ \to \mathcal{G} ^+$
+        factoring through the original map.
+        Since $\phi_U$ is injective for each $U$, then $\phi_p$ is injective. Since sheafification preserves stalks, $\phi^+_p$ is also injective, so is $\phi^+$.
+        \item The map form presheaf image of $\phi$ to $\mathcal{G} $ is inclusion on each section, which is injective. So the induced map is also
+        injective by the above explanation.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    A morphism is isomorphism $\Leftrightarrow $ the induced maps on stalks are bijection $\Leftrightarrow$ the morphism is both injective and surjective.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since the map from $\mathcal{F} _p$ to ${(\mathcal{F}} / \mathcal{F}^{'} )_p$ is surjective, the original map is surjective.
+        
+        We note that $\mathrm{ker}\ \phi_p=\mathcal{F^{'}}_p$, and they are both subsheaves of $\mathcal{F}$, so the kernel is $ \mathcal{F^{'}}$.
+        
+        \begin{comment}
+            Let the map $\mathcal{F} \to \mathcal{F} / \mathcal{F}^{'}$ be $\phi$. For any open set $U$ and $s\in \mathcal{F}^{'}(U)$, we have 
+            $\phi_U(s)=0$, so $\mathcal{F}^{'}(U) \subset ker(\phi)(U)$. On the other hand, let $s\in ker(\phi)(U)$, since sheafification is injective(keeps stalks).
+            So $s\in ker(\mathcal{F}(U)) \to \mathcal{F}(U) / \mathcal{F}^{'}(U))=\mathcal{F}^{'}(U)$. Thus, the map has kernel $\mathcal{F}^{'}$.
+        \end{comment}
+        
+        \item Let the map $\mathcal{F} ^{'}\to \mathcal{F} $ be $\phi$, then $\mathrm{im}\ \phi$ is identified to be a subsheaf of $\mathcal{F} $. The map 
+        $\mathcal{F} ^{'}\to \mathrm{im}\ \phi$ is isomorphic because the induced map on stalk is an isomorphism. Thus, $\mathcal{F}^{'}$ is isomorphic 
+        to a subsheaf of $\mathcal{F} $.
+
+        Let the map $\mathcal{F} \to \mathcal{F}^{''}$ be $\psi$. Since $\psi$ is surjective, the map $\bar{\psi} $ from $\mathcal{F} / \mathrm{ker}\ \psi$ to
+        $\mathrm{im}\ \psi=\mathcal{F} ^{''}$ is well-defined, here universal property is used. Since $\bar\psi_p(\bar{s}_p)=\psi_p(s_p)$ for any
+        $s\in \mathcal{F} _p$, $\bar{\psi}$ is also surjective and $(\mathrm{im}\ \bar{\psi})_p=(\mathrm{im}\ \psi)_p=\mathrm{im}\ \psi_p\cong \mathcal{F} _p / \mathrm{ker}\ \psi_p=(\mathcal{F} /\mathrm{ker}\ \psi)_p$ which means 
+        $\bar{\psi}$ is an isomorphism.  Also, by exactness, $\mathrm{ker}\ \psi = \mathrm{im}\ \phi$. So $\mathcal{F}^{''}$ is isomorphic to the quotient of $\mathcal{F}$ by $\mathrm{im}\ \phi$.
+    \end{enumerate}
+    
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since the map $\mathcal{F} (U)/(\mathrm{ker}\ \phi)(U) \to \mathrm{im}\ \phi_U$ is defined for each $U$, by universal property of sheafification, we get a map $\bar{\phi}:\mathcal{F} /\mathrm{ker}\ \phi\to \mathrm{im}\ \phi$.
+        The induced maps on stalks are isomorphisms by the same reason in the last problem, so is the map $\phi$.
+
+        \item By definition, $(\mathrm{presheaf\  coker}\ \phi)(U)=\mathcal{G} (U)/\mathrm{im}\ \phi_U $, thus we get a map $\mathcal{G}\to \mathrm{coker}\ \phi$. Since $\mathrm{im}\ \phi$ is contained in 
+        the kernel of this map by construction of sheafification, we have a map $i: \mathcal{G} /\mathrm{im}\ \phi \to \mathrm{coker}\ \phi$ by universal property of sheafification.
+        Since sheafification preserves stalks, the map on stalk is isomorphism as $(\mathcal{G} /\mathrm{im}\ \phi)_p\tilde{\rightarrow}(\mathrm{presheaf\ cokernel}\ \phi)_p= \mathrm{coker}\ \phi_p $. Thus, the map $i$ is an isomorphism.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    It is indeed a functor because we use sections to define morphism of sheaves, so the requirement of funcotrs are satisfied.
+    Let the map $\mathcal{F} ^{'}\to \mathcal{F} $ be $f$, then injectivity of $f$ implies that $f_U=\varGamma (U,f)$ is injective for every open set $U$.
+    Let $g$ be the map $\mathcal{F} \to \mathcal{F} ^{''}$, so $\mathrm{im}\ f=\mathrm{ker}\ g$ as subsheaf of $\mathcal{F} $ by exactness. Thus, $\mathrm{im}\ f_U \subseteq (\mathrm{im}\ f)(U)=(\mathrm{ker}\ g)(U)$.
+    For $t\in (\mathrm{ker}\ g)(U)$, there exists a covering ${V_i}$ of $U$ and $s_i\in \mathcal{F} ^{'}(V_i)$ such that $t \vert _{V_i}=f_{V_i}(s_i)$.
+    We have $f_{V_i\cap V_j}(s_i)=f_{V_i\cap V_j}(s_j)$. Since $f_{V_i\cap V_j}$ is injective by the above explanation, 
+    $s_i\vert _{V_i\cap V_j}=s_j\vert _{V_i\cap V_j}$, thus there exist $s\in \mathcal{F} ^{'}(U)$ such that $s\vert _{V_i}=s_i$. So $f_U(s)=t$, 
+    which means $(\mathrm{ker}\ g)(U)\subseteq \mathrm{im}\ f_U)$ and this proves the exactness at $\varGamma(U,\mathcal{F} )$.
+\end{problem}
+
+\begin{problem}
+    Suppose we have an open cover $\{U_i\}$ of $X$ and $(s_i,t_i) \in \mathcal{F}(U_i)\oplus \mathcal{G}(U_i) $ such that they agree on the intersection of 
+    these open sets. Since $\mathcal{F}$ and $\mathcal{G}$ are sheaves, there is a unique $s\in \mathcal{F}(X)$ and $t\in \mathcal{G}(X)$ that equal to $s_i$
+    and $t_i$ when restricted to each $U_i$. Thus, $(s,t)\in \mathcal{F}\oplus\mathcal{G}$ also has this property, so $\mathcal{F}\oplus\mathcal{G}$ is a sheaf.
+
+
+    Now we need to show the defined sheaf satisfy the universal property of direct sum and direct product. Suppose we have a sheaf $\mathcal{H}$ and 
+    morphisms $\mathcal{F}\leftarrow \mathcal{H} \rightarrow  \mathcal{G}$, then for each open set $U$, we have maps of abelian groups: 
+    $\mathcal{F}(U)\leftarrow \mathcal{H}(U) \rightarrow \mathcal{G}(U)$. So by product of abelian groups, there is a unique map: $\mathcal{H}(U)\to \mathcal{F}(U)\oplus\mathcal{G}(U)$.
+    Thus, we have a unique morphism of sheaves: $\mathcal{H}\to \mathcal{F}\oplus\mathcal{G}$. The check of universal property of direct sum is the same as above.
+\end{problem}
+
+\begin{problem}
+    For each open set $U$, $\varinjlim \mathcal{F}_i(U)$ has the given universal property since it is the direct limit in the category of 
+    abelian groups. Then by sheafification, the presheaf morphism $\mathrm{presheaf} \varinjlim\mathcal{F}_i \to \mathcal{G}$ factors through 
+    $\varinjlim\mathcal{F}_i \to \mathcal{G}$, and each morphism $\mathcal{F}_i \to G$ can be obtained by 
+    $\mathcal{F}_i \to \mathrm{presheaf} \varinjlim\mathcal{F}_i \to\varinjlim\mathcal{F}_i \to \mathcal{G}$.
+\end{problem}
+
+\begin{problem}
+    For any open set $U$ and an open cover $\{U_i\}$of $U$, we can choose a finite $U_i$ to cover $U$ since $X$ is noetherian. Given $s_j \in \varinjlim\mathcal{F}_i(U_j)$ and 
+    any two of them agree when restricted to the intersection of these two open sets. By construction of direct limit of abelian groups, 
+    we can choose $N$ big enough such that all the $s_j$ are mapped to $s_{jN} \in \mathcal{F}_N$ in the direct system. 
+    Since $s_i\vert_{U_i\cap U_j}=s_j\vert_{U_i\cap U_j}$, $s_{iN}\vert_{U_i\cap U_j}=s_{jN}\vert_{U_i\cap U_j}$ in $\mathcal{F}_N$, then we get 
+    a unique $s\in \mathcal{F}_N(U)$ with $s\vert_{U_i}=s_{iN}$, so their classes in the direct limit are the same. 
+    Therefore, the presehaf is indeed a sheaf. 
+\end{problem}
+
+\begin{problem}
+    For any open cover $\{U_i\}$ of an open set $U$, and $s_i \in \varprojlim \mathcal{F}_i(U_i)$ such that any two of them agree when restricted to the intersection of these two open sets. By definition of inverse limit of abelian groups, 
+    $s_i=(s_{ik})$ where $s_{ik}\in \mathcal{F}_k $ and $f_{kl}(s_{ik})=s_{il}$ for all $i\leqslant k$, here $f_{ik}$ is the morphism from 
+    $\mathcal{F}_i$ to $\mathcal{F}_k$. So $s_{ik}\vert_{U_i\cap U_j}=s_{jk}\vert_{U_i\cap U_j}$ for all $i,j$. Thus, there is a unique $s_l\in \mathcal{F}_l(U)$
+    such that its restriction to each $U_j$ is $s_{jl}$ and $f_{il}(s_i)=s_l$. So, there is a unique $(s_l) \in \varprojlim \mathcal{F}_i(U)$ which is $s_i$
+    when restricted to each $U_i$. The presheaf is therefore a sheaf.
+
+    Now for any sheaf $\mathcal{G}$ and morphisms $\mathcal{G}\to \mathcal{F}_i$ compatible with $f_{ij}$. For each open set $U$ there are morphisms 
+    of abelian groups $\mathcal{G}(U)\to \mathcal{F}_i(U)$ compatible with $f_{ijU}$. Then there is a unique morphism from $\mathcal{G}(U)\to \varprojlim \mathcal{F}_i(U)$
+    making $\mathcal{G}(U)\to \mathcal{F}_i(U)$ factoring through it. Thus, these morphisms give a morphism of sheaves $\mathcal{G}$ and $\varprojlim \mathcal{F}_i$.
+\end{problem}
+
+\begin{problem}
+    Note that the topology on $\mathrm{Spe}(\mathcal{F})$ is the strongest topology such that all $\bar{s}: U \to \mathrm{Spe}(\mathcal{F})$ are 
+    continuous. Thus, a set $V$ is open in $\mathrm{Spe}(\mathcal{F})$ is open if and only if $\bar{s}^{-1}(V)$ is open for all $s$. So $V$ is union of $\{s_x:x\in U\}$
+    for some open set $U \in X$. Also, the set $\{s_x:x\in U\}$ is open, so the space $\mathrm{Spe}(\mathcal{F})$ is generated by $\{s_x:x\in U\}$ for open set $U$.
+
+    Now the set of continuous sections for any open set $U$ and suppose $s$ is an element of it. $s(p)\in \mathcal{F}_p$ by definition. For any $p\in U$,
+    choose open neighbourhood $U^{'}=\{t_x: x\in V, p\in V\}$ of $s(p)$. So $t_p=s(p)$ and $s^{-1}(U^{'})$ is an open neighbourhood $V$ of $p$. 
+    For any $x\in W$, $s(x)=t_x$, which means that these sections are the one defined in sheafification. Also, the maps defined in sheafification are
+    continuous sections because for any base open set $U^{'}=\{t_x: x\in V, p\in V\}$, $s^{-1}(U^{'})=\{x\in U: s(x)=t_x\}$, since for any $x\in U$, 
+    there is an open neighbourhood $U_x$ of $x$ such that $s(x)=r_x$ for some $r\in \mathcal{F}(U_x)$. So, if $t_x=r_x$, then three is open set $W\subseteq V\cap U_x$, 
+    $t_q=r_q=s(q)$ for all $q\in W$. Then $W\subseteq s^{-1}(U^{'})$ shows that this set is open. 
+\end{problem}
+
+
+\begin{problem}
+    For any $p\in U$ such that $s_p=0$, there is an open neighbourhood $V$ of $p$ such that $s\vert_{V}$ is 0, so $V$ lies in the complement of $\mathrm{Supp}\ s$ 
+    and $\mathrm{Supp}\ s$ is closed. 
+\end{problem}
+
+\begin{problem}
+    $\mathrm{Hom}(\mathcal{F}\vert_U,\mathcal{G}\vert_U)$ consists of morphisms of sheaves between $\mathcal{F}\vert_U$ and $\mathcal{G}\vert_U$.
+    For $f,g\in \mathrm{Hom}(\mathcal{F}\vert_U,\mathcal{G}\vert_U)$, we can define $(f+g)_V=f_V+g_V$ since they are homomorphisms of abelian groups.
+    Let $0$ morphism be the identity element, then it is an abelian group. 
+
+
+    Suppose there is an open cover $\{U_i\}$ of an open set $U$ and $f_i\in \mathrm{Hom}(\mathcal{F}\vert_{U_i},\mathcal{G}\vert_{U_i})$ where any two 
+    of them agree on their intersection open set. To construct a morphism $f$ in $\mathrm{Hom}(\mathcal{F}\vert_U,\mathcal{G}\vert_U)$, we need to define $f\vert_V$
+    for any $V\subseteq U$. For any $s\in \mathcal{F}(V)$, we have $t_i=f_{iU_i\cap V}(s\vert_{U_i\cap V})\in \mathcal{G}(U_i\cap V)$ and any 
+    two of them agree on their intersection open set. Thus, there exists a unique $t\in \mathcal{G}(V)$ such that $t\vert_{U_i\cap V}=t_i$. 
+    We define $f_{U}(s)=t$, it is indeed a morphism of sheaf because $f_{U}\vert_{V}=f_{V}$ by uniqueness of $t$ and therefore such $f$ is also unique.
+    So this presheaf is a sheaf. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item For any inclusion of non-empty open sets $U\subseteq V$, since they are again irreducible, thus connected, the sections of constant sheaf 
+        $\mathcal{A}(U)=\mathcal{A}(V)$. So this sheaf is flasque.
+        \item Since taking sections is left exact, we just need to check the exactness on the right. Suppose $\mathcal{F}^{'}\stackrel{g}{\longrightarrow}\mathcal{F}\stackrel{f}{\longrightarrow}\mathcal{F}^{''}$,
+        and for any $s\in \mathcal{F}^{'}(U)$, there is an open cover $\{U_i\}$ of $U$ such that $f_{U_i}(t_i)=s\vert_{U_i}$ for some $t_i\in \mathcal{F}(U)_i$.
+        Now there is a partial order on the non-empty set $\{(V,t)\vert f_V(t)=s\vert_V\}$ that $(V,t)\geqslant (U,t^{'})$ if $U\subseteq V $ and $t^{'}\vert_{U}=t$.
+        By Zorn's lemma, there is a maximal element $(V,t)$. If $V$ is not the whole $U$, then for any $x\notin V$, there is an open neighbourhood $V_x \cap V\neq \emptyset$ such that 
+        $f_{V_x}(t_x)=s\vert_{V_x}$ for some $t_x\in \mathcal{F}(V_x)$. On $V\cap V_x$, let $r=t\vert_{V\cap V_x}-t_x$, then $f_{V\cap V_x}(r)=0$,
+        by exactness in the middle, there exists $a\in \mathcal{F}^{'}(V\cap V_x)$ that $g_{V\cap V_x}(a)=r$. But $\mathcal{F}^{'}$ is flasque, 
+        $a$ is the restriction of some element $w\in \mathcal{F}^{'}(U)$. Now let $t^{'}=t_x+g_{V_x}(w\vert_{V_x})$, we have $f_{V_x}(t^{'})=s\vert_{V_x}$ and 
+        $t\vert_{V\cap V_x}=t^{'}\vert_{V\cap V_x}$, thus there is some $t^{''}\in \mathcal{F}(V\cup V_x)$ such that $t^{''}\vert_{V}=t$ and $t^{''}\vert_{V_x}=t^{'}$.
+        Also, $f_{V\cup V_x}(t^{''})=s\vert_{V \cup V_x}$. Thus, this contradicts the assumption that of $V$ is maximal. So $V=U$ and the sequence is 
+        therefore exact.
+        
+        \item For any inclusion of open sets $U\subseteq V$, since $0\to \mathcal{F}^{'}(V)\to \mathcal{F}(V)\to \mathcal{F}^{''}(V)\to 0$
+        is exact for any $U$. But $\mathcal{F}$ is flasque, so $\mathcal{F}(V)\to \mathcal{F}(U)$ is surjective. By commutativity of restriction 
+        and morphisms of sheaves, $\mathcal{F}^{''}(V)\to \mathcal{F}^{''}(U)$ is also surjective. So $\mathcal{F}^{''} $ is flasque.
+
+        \item For any inclusion of open sets $U\subseteq V$, $f_{*}\mathcal{F}(V)=\mathcal{F}(f^{-1}(V))$. But $\mathcal{F}(f^{-1}(V))\to \mathcal{F}(f^{-1}(U))$
+        is surjective because $\mathcal{F}$ is flasque, so $f_{*}\mathcal{F}(V)\to f_{*}\mathcal{F}(U)$ is also surjective, and $f_{*}\mathcal{F}$ is flasque.
+
+        \item It is a sheaf because sections are defined by elements in stalks at every point and thus it is flasque. For any open set $U$, and $s\in \mathcal{F}(U)$, 
+        we map it to $\bar{s}:x\mapsto s_x$ which lies in $\mathcal{G}(U)$, it is injective because two sections having the same stalk are identical by 
+        property of sheaves. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    For $q\in \overline{\{p\}}$, any open neighbourhood $U$ of $q$ contains $p$, thus $i_p(A)(U)=A$, so the stalk at $q$ is also $A$. 
+    Then for $q\notin \overline{\{p\}}$, there is an open neighbourhood $U$ of $q$ not containing $p$, thus $i_p(A)(U)=0$, so the stalk at $q$ is 0.
+    $i_{*}(A)(U)=A(U\cap \overline{\{p\}})$ where $A$ is the constant sheaf on $\overline{\{p\}}$. If $p\in U$, $i_{*}(A)(U)=A$, and if $p\notin U$,
+    $U\cap \overline{\{p\}}$ is also empty, so $i_{*}(A)(U)=0$. Thus, the two definitions are the same.
+\end{problem}
+
+\begin{problem}
+    First we let $f^{+}\mathcal{F}$ be the presheaf of pull back of sheaf. By definition of push forward of sheaves and pull back of sheaves, we know that $f^{+}f_{*}\mathcal{F}(U)=\lim_{V\supseteq f(U)}f_{*}\mathcal{F}(V)=\lim_{V\supseteq f(U)}\mathcal{F}(f^{-1}(V))$
+    for every open set $U$. Then there is a restriction map $\mathcal{F}(f^{-1}(V))\to \mathcal{F}(U)$ for every open set $V\supseteq f(U)$. 
+    So there exists a unique map $\lim_{V\supseteq f(U)}\mathcal{F}(f^{-1}(V)) \to \mathcal{F}(U)$ by universal property of colimit, which gives 
+    a natural map $f^{+}f_{*}\mathcal{F}\to \mathcal{F}$, then there exists a natural map $f^{-1}f_{*}\mathcal{F}\to \mathcal{F}$. On the other hand, $f_{*}f^{+}\mathcal{G}(U)=f^{+}\mathcal{G}(f^{-1}(U))=\lim_{V\supseteq f(f^{-1}(U))}\mathcal{G}(V)$.
+    Since $U\subseteq f(f^{-1}(U))$, there is a map $\mathcal{G}(U)\to \lim_{V\supseteq f(f^{-1}(U))}\mathcal{G}(V)$, which gives a natural map 
+    $\mathcal{G}\to f_{*}f^{+}\mathcal{G}\to f_{*}f^{-1}\mathcal{G}$. 
+
+    Now for any $r\in \mathrm{Hom}_X(f^{-1}\mathcal{G},\mathcal{F})$, it gives rise to a map $\mathcal{G}\to f_{*}f^{-1}\mathcal{G}\to f_{*}\mathcal{F}$, and 
+    for any morphism in $\mathrm{Hom}_Y(\mathcal{F},f_{*}\mathcal{G})$, it gives a map $f^{-1}\mathcal{G}\to f^{-1}f_{*}\mathcal{F} \to \mathcal{F}$.
+    The two maps compose to be identity, and natural in both factors. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item By definition of stalks, $(i_{*}\mathcal{F})_p=\lim_{U\supseteq p}i_{*}\mathcal{F}(U)=\lim_{U\supseteq p}\mathcal{F}(U\cap Z)$. Since every open
+        set in $Z$ is of the form $U\cap Z$, $(i_{*}\mathcal{F})_p=\mathcal{F}_p$ if $p\in Z$ and if $p\notin Z$, there is an open neighbourhood $V$ of $U$ 
+        such that $Z\cap V=\emptyset$, so $(i_{*}\mathcal{F})_p=0$.
+        \item Again, $(j_{!}\mathcal{F})_p=\lim_{V\supseteq p}j_{!}\mathcal{F}(V)$. By definition of $j_{!}\mathcal{F}$, if $p\in U$, for any $V\subseteq U$, $j_{!}\mathcal{F}(V)=\mathcal{F}(V)$,
+        so $(j_{!}\mathcal{F})_p=\mathcal{F}_p$. If $p\notin U$, there exists an open neighbourhood $V$ of $p$ such that $V\nsubseteq  U$, 
+        then $j_{!}\mathcal{F}(V)=0$, so $(j_{!}\mathcal{F})_p=0$. If there is another sheaf $\mathcal{G}$ having the same property, so they have the
+        same stalks, and restriction to $U$ is $\mathcal{F}$, then there exists a morphism from presheaf $j_{!}\mathcal{F} $ to $\mathcal{G}$ because 
+        0 lies in every $\mathcal{G}(V)$, so they must be isomorphic.
+        \item There exists map $j_{!}(\mathcal{F}\vert_U)\to \mathcal{F}$ because $U$ is open, and we have $j_{!}(\mathcal{F}\vert_U)(V)=\mathcal{F}(V)$
+        if $V\in U$ and 0 otherwise. The second map is obtained in the last problem. Finally, we note that the sequence is exact on stalks, so it 
+        is an exact sequence.
+    \end{enumerate} 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item For any open set $U$, suppose we have an open cover $\{U_i|=\}$ of $U$ and sections $s_i\in \Gamma_{Z\cap U_i}(U_i, \mathcal{F}\vert_{U_i})$ which agree on their overlapping open sets, 
+        so $s_i\in \mathcal{F}(U_i)$ and its support is contained in $Z\cap U_i$, there is a unique $s\in \mathcal{F}(U)$ such that $s\vert_{U_i}s_i$. 
+        Also, support of $s$ is the union of support of $s_i$, thus $s\in \Gamma_{Z\cap U}(U, \mathcal{F}\vert_{U})$. So the presheaf is indeed a sheaf.
+        \item The first morphism is given by inclusion of sections. For $p\in Z$, $(\mathcal{H}_{Z}^{0}(\mathcal{F}))_p$ is limit of sections whose supports
+        are in $Z$, $(j_{*}(\mathcal{F}\vert_{U}))_p$ is the limit of sections whose supports are in $U$, and for $p\notin Z$, $(\mathcal{H}_{Z}^{0}(\mathcal{F}))_p=0$, 
+        $(j_{*}(\mathcal{F}\vert_{U}))_p=\mathcal{F}_p$, so the sequence is exact on stalks thus exact. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Since for each $U_i$, $\mathcal{F}_i$ is the sheaf of continuous sections of its etale space. So we construct the space $\sqcup _i\sqcup _{p\in U_i} \mathcal{F}_{ip}/ (p,s_{ip})\sim (p,s_{jp}): s_{jp}=\phi_{ijp}(s_{ip})$,
+    which is locally homeomorphic to $X$. Let $\mathcal{F}$ be sheaf of continuous sections of this space. If there is another $\mathcal{G}$ satisfying 
+    these properties, then they have the same etale space, thus the same.
+\end{problem}
+
+
+
+
+\section{Schemes}
+\subsection{Remarks on contexts}
+
+\begin{enumerate}
+    \item In Proposition 2.6, the author constructs a map $\alpha$ and reminds us that $\alpha$ induces a bijection between the set of open subsets of 
+    $X$ and those of $t(X)$. The map it induces is $ U \subseteq t(X) \mapsto \alpha^{-1}(U) \subseteq X$ because $\alpha $ is continuous, and for 
+    the converse, we map $U=X\setminus Y$ for some closed set $Y$ to the open set $t(X)\setminus t(Y) \subseteq t(X)$. Thus, $\alpha$ is indeed a 
+    bijection.
+    \item We have $\Gamma(D(f),\mathcal{O} _X)=A_f$ when $X=Spec(A)$, we may wonder if it is also true that $ \Gamma(D(S),\mathcal{O} _X)=A[S^{-1}]$ for 
+    some subset $S$ of $A$. However, it fails in general.
+    \item There is a very important bijection: $Hom(Y,X) \to Hom(\Gamma(X,\mathcal{O} _X), \Gamma(Y, \mathcal{O} _Y))$ where $X$ is an affine 
+    scheme and $Y$ is a locally ringed space. The order of $X$ and $Y$ matters! If we change the position of $X$ and $Y$, the map is not a 
+    bijection.
+    \item Check the bijection in projective scheme.
+    \item Compute $\mathbb{P} ^1_{\mathbb{Z} }(\mathbb{Z} )$:\\
+    Consider open subsets of $\mathrm{Spec\ }\mathbb{Z} $ of the form $\mathrm{Spec\ }\mathbb{Z}[m^{-1}] $ for some integer $m$. 
+    We have such a diagram:
+        \begin{tikzcd}
+            \mathrm{Spec\ }\mathbb{Z}[x] \arrow[dd, "x\mapsto \frac{a}{m^{k}}"', bend right] &                                            & \mathrm{Spec\ }\mathbb{Z}[x^{-1}] \arrow[dd, "x^{-1}\mapsto \frac{b}{n^{l}}", bend left] \\
+                                           & \mathrm{Spec\ }\mathbb{Z}[x,x^{-1}] \arrow[lu] \arrow[ru]                    &                              \\
+            \mathrm{Spec\ }\mathbb{Z}[m^{-1}] \arrow[uu, dashed]           &                                            & \mathrm{Spec\ }\mathbb{Z}[n^{-1}] \arrow[uu, dashed]         \\
+                                           & \mathrm{Spec\ }\mathbb{Z}[(mn)^{-1}] \arrow[ru] \arrow[lu] \arrow[uu, dashed] &                             
+        \end{tikzcd}
+
+
+    So we need $ab/(m^{k}n^{l})=1$ if $mn\neq 0$, which means that $\mathbb{Z} $ valued points correspond to non-zero rationals. If $mn=0$, it 
+    corresponds to the $0$ and $\infty$ of the plane. So morphisms correspond to pairs of coprime integers $(i:j)$, with equivalence $(i:j)\sim (\lambda i: \lambda j)$, $\lambda$ unit. 
+    \item The above is not true for general rings $\mathbb{P} _{R}^{1}(R)$. Take $R=\mathbb{Z} [\sqrt{-5}]$, $\mathrm{Spec\ }R$ is covered by 
+    $\mathrm{Spec\ }R[2^{-1}]$, $\mathrm{Spec\ }R[3^{-1}]$, and similarly we have $R[2^{-1}]\to R[6^{-1}]\leftarrow R[3^{-1}]$. So we choose $(1+\sqrt{5})/2$ and 
+    $(1-\sqrt{5})/2$ to give a morphism, but $(1+\sqrt{5},2)$ is not principal and not whole of $R$. In fact, we need invertible sheaves to classify points of projective schemes. 
+    \item Compute $R$-valued points of $\mathbb{P} _{k}^{n}$, where $R$ is a local ring. \\
+    We consider local ring because the maximal ideal is in the closure of all other points, if it is maps to $D_{+}(x_i)$, then the whole $\mathrm{Spec\ }R$ lies in $D_{+}(x_i)$. 
+    So $\mathrm{Spec\ }R\to D_{+}(x_i)$ are points of $R^n$, i.e.,$(r_0:r_1:\cdots:1:\cdots :r_n)$. So $R$-points of $\mathbb{P} _{k}^{n}$ are 
+    $(r_0:\cdots: r_n)$ where at least one of $r_i$ is invertible, with equivalence to $(\lambda r_0:\cdots: \lambda r_n)$, $\lambda$ unit. 
+\end{enumerate}
+
+\subsection{Solution to exercises}
+
+\begin{problem}
+    Let $\mathrm{Spec}\ A_f=(Y,\mathcal{O} _Y)$, and $g:D(f)\to Y$ be the map sending $\mathfrak{p}$ to $\mathfrak{p}_f$ where the latter is the localization
+    at $f$. This is a bijection since prime ideal outside $(f)$ is one-one corresponding to prime ideal in $A_f$. Next the map is continuous: 
+    for closed set $V^{'}(I^{'})$ in $Y$, let $I$ be its preimage in $A$, then $\mathfrak{p}_f \supseteq I^{'} \Leftrightarrow \mathfrak{p} \supseteq I$.
+    So $g^{-1}(V^{'}(I^{'}))=V(I) \cap D(f)$. Also, $V(I) \cap D(f)=V(I_f \cap A) \cap D(f) $ by the statement above, so $g(V(I) \cap D(f))=V{'}(I_f)$ and the map is closed.
+    The map $g$ is indeed a homeomorphism.
+
+    For any open set $D(g)\cap D(f)=D(fg)$ in $D(f)$, $\mathcal{O} _X\vert _{D(f)}(D(fg))=\mathcal{O} _X(D(fg))=A_{fg}$, and $g(D(fg))=D^{'}(g)$, 
+    $\mathcal{O} _Y(D^{'}(g))=A_{fg}$. The identity map of sections is compatible with restriction, and the two sections are isomorphic, 
+    so is the structure sheaf.
+\end{problem}
+
+\begin{problem}
+    Since $X$ is a scheme, for any point $x\in U$, there is an open affine neighbourhood $V$. So there exists an open neighbourhood $D(f) \in U \cap V$, 
+    which is affine by the above problem. Thus, $(U,\mathcal{O} _X\vert_U )$ is a scheme.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $(X,\mathcal{O} _X)$ is reduced $\Leftrightarrow $ for any opens set $U$, $\mathcal{O} _X(U)$ is reduced. If $(U,s)$ is nilpotent in $\mathcal{O} _{X,p}$,
+        then there is an open set $V \subseteq U$ such that $(V,s\vert _V)$ is nilpotent in $\mathcal{O} _X(V)$. Thus, $X$ being reduced is equivalent to $\mathcal{O} _{X,p}$ being reduced.
+        \item For any affine open set $U \simeq \mathrm{Spec}\ A$ for some ring $A$, $\mathcal{O} _{X_{red}} \vert _U=\mathcal{O} _{(\mathrm{Spec}\ A)_{red}}$. Thus, we need to prove
+        $(\mathrm{Spec}\ A)_{red}\cong \mathrm{Spec}\ A_{red}$ as schemes. The underlying topological spaces are homeomorphic because nilradicals are contained in every prime ideal. 
+        For principal open set $D(f)\subseteq \mathrm{Spec}\ A$, $A[f^{-1}]_{red}=A_{red}[\overline{f}^{-1}]$ because we need to quotient the nilpotent elements and quotient commutes with localization.
+        Thus, as presheaves, they have the same sections on each open set, but $\mathcal{O}_{A_{red}}$ is a sheaf, so $(\mathrm{Spec}\ A)_{red}\cong \mathrm{Spec}\ A_{red}$.
+        Since $X_{red}$ is covered by affine open sets, it is indeed a scheme. 
+
+
+        Let the morphism of schemes be $(f,f^{\sharp }):X_{red}\to X$, where $f$ is given by the identity of the underlying spaces and $f^{\sharp }: \mathcal{O} _{X} \to f_{*}\mathcal{O} _{X_{red}}$
+        is given by $\mathcal{O} _X(U) \to \mathcal{O} _X(U)_{red}\to \mathcal{O} _{X_{red}}(U)$.
+        \item We just need to care about morphism of sheaves. For any open set $U\subseteq Y$, the map $g^{\sharp}_U:\mathcal{O} _Y(U)\to \mathcal{O} _X(f^{-1}(U))$ can factor through $\mathcal{O} _Y(U)_{red}$ uniquely
+        by the universal property of reduced rings. These maps give a  morphism of presheaves and finally sheaves $\mathcal{O}_{Y_{red}}\to f_{*}\mathcal{O} _{X}$ by universal property of sheafification.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    The statement is true if $X$ is an affine scheme by Proposition 2.3. Since $X$ is a scheme, $X=\cup X_i$ where $X_i$ are affine open subschemes isomorphic to $\mathrm{Spec}\ A_i$.
+    The map $A\to \Gamma(X,\mathcal{O} _X) \to \Gamma(X_i,\mathcal{O} _{X_i})$ gives a map of schemes $X_i \to \mathrm{Spec}\ A$. $X_i\cap X_j$ is also
+    covered by affine open sets $\{X_{ijk}\}$, and there is map $X_i\cap X_j \cap X_k \to \mathrm{Spec}\ A$. Thus, the maps are compatible and 
+    can be glued together to a map $X \to \mathrm{Spec}\ A$.  Call the map above $\beta$ and $\beta \circ \alpha (f)=f$ because it is identity on an affine open cover.
+    $\alpha \circ \beta(g)=g$ by gluing property of sheaves.
+
+    Remark: The statement is still true if we change scheme to locally ringed space.
+\end{problem}
+
+\begin{problem}
+    $\mathrm{Spec}\ \mathbb{Z} $ consists of maximal ideals ($(p)$) for all prime $p$ and one prime ideal $(0)$. $\mathcal{O}_{\mathrm{Spec}\ \mathbb{Z} }(D(a))=\mathbb{Z} _a$ 
+    For any ring $R$, there is a unique map $\mathbb{Z} \to R=\Gamma(X,\mathcal{O} _X)$. So by the above exercise, there is a unique morphism from $X$ to $\mathrm{Spec}\ \mathbb{Z} $.
+\end{problem}
+
+\begin{problem}
+    $\mathrm{Spec}\ 0=\emptyset  $, and $\mathcal{O} _{\mathrm{Spec}\ 0}(U)=\emptyset $ for any open set $U$. Since for any scheme $X$, there is a unique map of rings $\Gamma(X,\mathcal{O} _X) \to 0$
+    which gives a unique morphism of schemes $0\to X$.
+\end{problem}
+
+\begin{problem}
+    To give a morphism from $\mathrm{Spec}\ K$ to $X$ is to give map $(f,f^\sharp )$, and since $\mathrm{Spec}\ K$ is a single point, we just need to fix a point in $x \in X$ and 
+    set it to be the image of $f$. For any open set $U$, $f^{-1}(U)=\emptyset $ if $x \notin U$, so we need to give map $\Gamma(U,\mathcal{O} _X) \to K$ for $x \in U$, and other sections are mapped to empty set.
+    By take colimit of both side, the above map can be determined by the map $\mathcal{O} _{X,x} \to K$. Since $K$ is a field and the map on stalk is a local map
+    which means that the kernel is $m_x$, thus the map is determined by inclusion $k(x)=\mathcal{O} _{X,x}/\mathfrak{m} _x\to K$.
+\end{problem}
+
+\begin{problem}
+    First note that $\mathrm{Spec}\ k[\varepsilon ]/\varepsilon ^{2}$ consists of a unique maximal ideal $(\varepsilon)$, and the local ring at $(\varepsilon)$ is $k[\varepsilon ]/\varepsilon ^{2}$. 
+    To give a map from $\mathrm{Spec}\ k[\varepsilon ]/\varepsilon ^{2}$ to $X$, we need to choose a point $x\in X$ such that $(\varepsilon)$ is mapped to $x$.
+    Since $X$ is over $k$, there is a local homomorphism from $k$ to $\mathcal{O} _{X,x}$, thus a non-zero map from $k$ to $k(x)$.
+    Next, we need a local homomorphism from $\mathcal{O} _{X,x}$ to $k[\varepsilon ]/\varepsilon ^{2}$ compatible with maps form $k$ to it. By taking quotient by the maximal ideals, we 
+    reduce to a non-zero map $k(x) \to k$, but there is also an inclusion map $k\to k(x)$, so we need $k(x)=k$. Therefore, $\mathcal{O} _{X,x} \to k[\varepsilon ]/\varepsilon ^{2}$ is totally determined by
+    $\mathfrak{m}_x \to (\varepsilon)$ since the residue fields are both $k$. A step further, it is determined by $T_x=\mathfrak{m} _x/\mathfrak{m} _x^{2} \to (\varepsilon)/(\varepsilon) ^{2}$. This 
+    map is in fact a map of $k$-modules, so we just need to choose one element of $\mathrm{Hom}_k(\mathfrak{m} _x/\mathfrak{m} _x^{2},k)$. So the whole $k$-morphism is constructed. 
+\end{problem}
+
+\begin{problem}
+    $X$ is a scheme, so we can cover $X$ by affine open sets $\{U_i\}_{i\in I}$ and $U_i \simeq \mathrm{Spec}\ A_i$. For any irreducible closed set $Y$, the intersection $Y\cap U_i$ is 
+    still an irreducible closed set in $U_i$. Now we consider this closed set in $U_i$. It is of the form $V(\mathfrak{p} )$ for some prime ideal $\mathfrak{p} \subseteq A_i$ since it is irreducible.
+    But we know that $\overline{\{\mathfrak{p} \}}$ is $V(\mathfrak{p} )$, so $\mathfrak{p}$ is a generic point of  $Y\cap U_i$.
+    Besides, the generic point is unique because for any $\mathfrak{q}\neq \mathfrak{p}$, there is an open set containing only one of them. 
+    Next, suppose $Y\cap U_i=\overline{x_i}^{U_i}$ where the closure is taken in $U_i$, then $Y=\overline{U_i\cap Y}=\overline{x_i}$, where the 
+    closure is taken in $X$. Thus, $x_i$ is a generic point of $Y$, if there is another generic point $y$, then $y$ also lies in $U_i\cap Y$,
+    so $y=x_i$.
+    \begin{comment}
+        then $Y \cap U_i \cap U_j=\overline{x_i}^{U_i}\cap \overline{x_j}^{U_j}$ is also irreducible. 
+        So $\overline{x_i}\cap U_j=\overline{x_j}\cap U_i$. Now the closure of $x_i$ in $X$ denoted by $\overline{x_i}^{'}$ is the intersection of all closed sets containing $\overline{x_i}$ which is 
+        the closure of $x_i$ in $U_i$. By the above discussion, all $\overline{x_j}$ should be inside the $\overline{x_i}^{'}$, but we also note that 
+        $\overline{x_i}^{'} \subseteq Y=\cup_i (Y\cap U_i)$. So $\overline{x_i}^{'}=Y$, and the uniqueness is the same as the case of affine scheme shown above.
+    \end{comment} 
+    
+\end{problem}
+
+\begin{problem}
+    $\mathrm{Spec}\ \mathbb{R} [x]$ consists of maximal ideals generated by irreducible polynomial $f$, and the prime ideal $(0)$. The structure sheaf is given by $\Gamma(D(f),\mathcal{O} _{\mathbb{R} [x]}) =\mathbb{R} [x]_f$.
+    The topological space structure is coarser than the topology of $\mathbb{C} $. As a set, it has more points than $\mathbb{R} $ and has a one-one 
+    correspondence with the upper half plane together with the real line of $\mathbb{C} $ plus infinity because there are irreducible polynomials of degree 2 and the prime $(0)$.
+\end{problem}
+
+\begin{problem}
+    $\mathrm{Spec}\ \mathbb{F} _p [x]$ consists of maximal ideals generated by irreducible polynomial $f$, and the prime ideal $(0)$.
+    The residue field at $(0)$ is $ \mathbb{F} _p (x)$, and at $\mathfrak{p} \neq 0$ is $\mathbb{F} _p [x]_{\mathfrak{p} }/\mathfrak{m}_{\mathfrak{p}}$. More exactly, suppose $\mathfrak{p}=(f)$ with $f$ of degree $n$, then 
+    $\mathbb{F} _p [x]/(f)$ is isomorphic to the field $\mathbb{F} _{p^n}$. Thus, the residue field has $p^n$ points.
+\end{problem}
+
+\begin{problem}
+    First, we can use $\phi_{ij}$ to glue the topological space $X$, since $x_i\in U_{ij}\sim \phi_{ij}(x_i)\in U_{ji}$ is an equivalence relation.
+    There are also morphisms $\psi_i: X_i\to X$. The structure sheaf $\mathcal{O}_X$ is defined for any open set $V$ as: 
+    $\mathcal{O}_X(V)=\{(s_{ij})\vert s_{ij}\in \mathcal{O}_{X_{ij}}(\psi_{ij}^{-1}(V)) ,\phi_{ij}(s_{ij}\vert_{\psi_{ij}^{-1}(V)\cap U_{ij}})=s_{ji}\vert_{\psi_{ji}^{-1}(V)\cap U_{ji}}\}$.
+    Now, the image of $X_i$ in $X$ is an open set, so $X_i$ is isomorphic to an open subset of $X$, also, $\mathcal{O}_X\vert_{X_i}$ is the original $\mathcal{O}_{X_i}$. 
+    Thus, $X_i$ is isomorphic to an open subscheme of $X$, and the other properties are from topology. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Suppose $X$ is noetherian and there is an open cover $\{U_i\}_{i\in I}$ of an open subset $U$. The $U_i$ are also open in $X$. Since $U_1 \subseteq U_1\cup U_2 \subseteq \cdots $ is an 
+        increasing sequence of open sets, it should be stable at some $N$. Thus, we find a subcover $\{U_i\}_{i=1}^N$ that covers $U$, so $U$ is quasi-compact.
+        On the other hand, suppose every open subset is quasi-compact. We take an increasing chain of open subsets $U_1 \subseteq U_1\cup U_2 \subseteq \cdots$ in $X$.
+        Since the $\{U_i\}$ forms an open cover of the open set $\cup_{i}U_i$, there is a finite subcover, say $\{U_i\}_{i=1}^N$.
+        Thus, $\cup_{i}U_i=\cup_{i=1}^N U_i$ and the chain stabilizes.
+        \item If $X=\mathrm{Spec}\ A$, for any open cover $\{U_i\}_{i\in I}$ we can modify it into a cover consisting of principal open sets $\{D(f_i)\}_{i\in I}$.
+        Since $\cup_i D(f_i)=\cup_i \mathrm{Spec}\ A \setminus  V(f_i) =\mathrm{Spec}\ A \setminus V((f_i)_{i\in I})=\mathrm{Spec}\ A$, $(f_i)_{i\in I}=A$ and $1$ is generated
+        by some $f_i$, say $(f_i)_{i=1}^N=(1)$. So $\cup _{i=1}^N D(f_i)=\mathrm{Spec}\ A$, which is a finite subcover. 
+        The space $X$ may not be noetherian, we can take $A$ to be the ring of polynomials generated by infinite generators. 
+        \item Suppose $A$ is noetherian. If we have a descending chain of closed sets in $\mathrm{Spec}\ A$, say $V_1\supseteq V_2 \supseteq\cdots $ 
+        where $V_i=V(I_i)$ for some ideal $I_i$. So there comes an ascending chain of ideals: $I_1\subseteq I_2\subseteq \cdots$. The chain stops increasing
+        at some $N$, so is the chain of closed sets, which derives the result we want.
+        \item  Let $A=k[x_1,x_2,\cdots ]/(x_1^{2}, x_2^{2},\cdots)$, which is not noetherian but its spectrum consists of only one point. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item If $\mathrm{Proj}\ S=\emptyset$, then every homogeneous prime ideal contains $S_+$, so $S_+$ is contained in the intersection of 
+        homogeneous prime ideals, also for any prime ideal $\mathfrak{p}$, we can construct a prime ideal $\mathfrak{p}^{'}=\oplus_{n\geqslant 0}\mathfrak{p}\cap S_n$. 
+        So, $S_+$ is contained in the nilradical and all elements of it are nilpotent. On the other hand, if all elements of $S_+$ are nilpotent, 
+        they are contained in the nilradical, so $\mathrm{Proj}\ S=\emptyset$.
+        \item Since the set $U$ is union of open sets $D_+(f_i)$ where $g_i$ lies in $\phi(S_+)$, it is open in $\mathrm{Proj}\ T$. For any prime ideal
+        $\mathfrak{p}\in U$, we define $f(\mathfrak{p})=\phi^{-1}(\mathfrak{p})$, which is well-defined because the inverse image of a homogeneous
+        prime is again prime and homomorphism under the degree preserving map. Also, for any principal open set $D_+(h)\subseteq \mathrm{Proj}\ S$, 
+        $f^{-1}(D_+(h))=D_+(\phi (h))$, and these open sets are isomorphic to affine scheme, so $f$ indeed gives a morphism of schemes. 
+        \item Suppose $\mathfrak{p}\supseteq \phi(S_+)$, then $\mathfrak{p}\supseteq\oplus_{d\geqslant d_0}T_d$. But for any $a\in T_d$ with $d< d_0$,
+        $a^m\in T_{d^{'}}$ with $d^{'}\geqslant d_0$, so $a\in \mathfrak{p}$ and $\mathfrak{p}\supseteq T_+$. Thus, $U=\mathrm{Proj}\ T$.
+        Next, for any homogeneous element $h\in S$, $f^{-1}(D_+(h))=D_+(\phi(h))$ and $D_+(h)\simeq \mathrm{Spec}\ S_{(h)}$, $D_+(\phi h)\simeq \mathrm{Spec}\ T_{(\phi (h))}$.
+        Since $\phi_d$ is isomorphism for $d\geqslant d_0$, for any $t/\phi(h)\in T_{(\phi (h))}$, it can also be represented by $t(\phi(h))^{m}/(\phi(h))^{m+1}$
+        so that $t(\phi(h))^{m}\in  T_d$ with $d\geqslant d_0$. So $S_{(h)}\simeq T_{(\phi (h))}$ and $f$ gives an isomorphism when restricted to $D_+(\phi(h))$.
+        Also, such affine open sets cover $\mathrm{Proj}\ S$, so $f$ is an isomorphism.
+        \item Since $\mathrm{Proj}\ S$ consists of homogeneous prime ideal not containing $S_+$, so the zero set of it does not contain 0, and 
+        it is an irreducible closed subset of $V$. Thus, the $t(V)$ and $\mathrm{Proj}\ S$ are homeomorphic. We just need to show that they are
+        isomorphic as scheme, we have $D_+(x_i)\simeq \mathrm{Spec}\ S_{(x_i)}\simeq t(V_i)$, where $V_i$ is the intersection of $V$ and the set
+        $\{x_i\neq 0\}$, and the morphism of sheaves are compatible because on the intersection $t(V_i)\cap t(V_j)=t(V_i\cap V_j)\simeq D_+(x_ix_j)\simeq \mathrm{Spec}\ S_{(x_ix_j)}$.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item If $p$ is closed in $t(V)$, then $p=t(X)$ for some closed set $X\subseteq V$, so $p$ is the only irreducible closed set in $X$, 
+        and $p=X$. So residue field of $p$ is $\mathcal{O} _{V,p}/\mathfrak{m}_p\simeq k$. In the other direction, if residue field of $p$ is 
+        $k$, then $\mathcal{O} _{V,p}/\mathfrak{m}_p\simeq A(V)_{\mathfrak{p}}/\mathfrak{p}\simeq k$, where $\mathfrak{p}$ is the corresponding 
+        prime ideal. So height of $\mathfrak{p}$ equals the dimension of $A(V)$, and thus $\mathfrak{p}$ is a maximal ideal. Therefore, the point 
+        $p$ is a closed point. 
+        \item Since they are schemes over $k$, we have $k\mapsto k(p)\simeq k $, $k\mapsto k(f(p))$ and $k(f(p)) \mapsto k(p)$, where the three maps 
+        commutes, so $k(f(p))=k(p)=k$.
+        \item For any morphism $f$ of varieties between $V$ and $W$, we have $t(f): t(V)\mapsto t(W)$. $t(f)$ is continuous because for any open set 
+        $t(W)\setminus t(W_1)$ in $t(W)$, $\overline{f(Y)}\in t(W)\setminus t(W_1)\Leftrightarrow \overline{f(Y)} \nsubseteq W_2\Leftrightarrow Y \nsubseteq f^{-1}(W_2)$. 
+        Since $f$ is continuous, it is equivalent to $Y \notin t(V)\setminus t(f^{-1}(W_2))$, so $t(f)^{-1}(t(W)\setminus t(W_1))=t(V)\setminus t(f^{-1}(W_2))$.
+        Since $\mathcal{O} _{t(V)} \simeq \alpha_{*}\mathcal{O} _V$, we can use morphism $\mathcal{O} _W \to f_{*}\mathcal{O} _V$ to define $\mathcal{O} _{t(W)}\to t(f)_{*}\mathcal{O} _{t(V)}$ 
+        because $\alpha$ gives one-one correspondence between open sets of $V$ and $t(V)$. 
+        
+        For the other direction, given morphism $f$ of varieties between $t(V)$ and $t(W)$, it maps closed points in $V$ to closed points in $W$, so it gives a 
+        map $f^{'}: V\to W$. For any closed set $W_1 \subseteq W$, $f^{'-1}(W_1)=\alpha^{-1}(f^{-1}(t(W_1)))$, so $f^{'}$ is continuous. 
+        Morphism of sheaf of regular functions is given by morphisms of structure sheaf on $t(V)$ and $t(W)$. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item On the affine open set $U$, $f_x\in \mathfrak{m}_x\Leftrightarrow \overline{{f}_x}\in \mathfrak{m}_x \Leftrightarrow \overline{{f}}\in x$. 
+        The last equivalence is because the maximal ideal in the local ring corresponds to the prime ideal in the ring $B$. 
+        As a result, $x\in X_f\cap U\Leftrightarrow x\in D(\overline{f})$. Since open affine sets form an open cover, and the intersection of $X_f$
+        and such sets is still open, so $X_f$ is open. 
+        \item Since $X$ is quasi-compact, we can choose a finite affine cover $\{U_i\}_{i=0}^N$ of $X$. We denote the restriction of $a$ in $U_i$ by 
+        $\overline{a}$. When we restrict $a$ to $X_f\cap U_i$, by the above discussion, $a$ is restricted to $D(\overline{f})$ and is $0$, 
+        which means that there exists some $n_i > 0$ such that ${\overline{f}}^{n_i}\overline{a}=\overline{f^{n_i}a}=0$. Now choose the maximal $n_i$ 
+        among the chosen ones and denote it by $n$. So $\overline{f^{n}a}=0$ when restricted to all affine open sets, by property of sheaf, we conclude 
+        that $f^n a=0$.
+        \item Suppose the affine open cover is $\{U_i\}_{i=0}^N$, where $U_i = \mathrm{Spec}\ A_i$. Restrict $b$ to $X_f \cap U_i=D_i(\overline{f})$ and denote it by $b_i$.
+        But $\Gamma (D_i(\overline{f}), \mathcal{O} _{U_i})=A_{i\overline{f}}$, so we have $\overline{f^{n_i}}b_i$  is in $\Gamma(U_i,\mathcal{O}_X)$ for some $n_i$.
+        We can do this for each $i$. Choose a maximal $n_i$ and denote it by $n$, such that $\overline{f^n}b_i\in\Gamma(U_i,\mathcal{O}_X)$, and they agree 
+        when restricted to $X_f \cap U_i \cap U_j$. But by the above discussion, and since $U_i \cap U_j$ is still quasi-compact, there is an $n_{ij}$
+        such that $\overline{f^{n_{ij}+n}}b_i$ lies in sections of $U_i \cap U_j$. Now choose a maximal $n_{ij}$ and denote it by $n^{'}$ and let $N=n{'}+n$.
+        The new $\overline{f^N} b_i\in \Gamma(U_i,\mathcal{O}_X)$ is the restriction of some element in $A$ by property of sheaf, so is $f^N b$.   
+        \item We define the map $A_f \to \Gamma(X_f,\mathcal{O} _X)$ by restriction: $a/f^n \mapsto \overline{a}/\overline{f^n}$. 
+        $\overline{f}$ is invertible because it is invertible when restricted to $X_f\cap U_i$.
+        First note that the map is onto by (3). On the other hand, if any element $a/f^n $ is restricted to 0, it should be also 0 by (b).
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $f$ is a bijection of sets and both $f$ and its inverse are continuous functions, since $f^{-1}(U_i)\to U_i$ is homeomorphic. For the locally 
+        ringed structure, we can check it locally since it is a sheaf, so $f$ is an isomrophism. 
+        \item If $X=\mathrm{Spec}\ A$ is affine, then $X_f=D(f)$ is still affine and finite $D(f_i)$ can cover $X$. Conversely, Since $A=\Gamma(X,\mathcal{O}_X)$, 
+        we have morphism of schemes $g:X\to \mathrm{Spec}\ A$, for each $f_i$, $X_{f_i}$ is affine and $\Gamma(X_{f_i},\mathcal{O}_X)=A_{f_i}$. So $X_{f_i}\simeq \mathrm{Spec}\ A_{f_i}$,
+        which is also isomorphic to $D(f_i)$ in $\mathrm{Spec}\ A$. Also, the morphisms on global sections are identities, so compatible. $g^{-1}(\mathrm{Spec}\ A_{f_i})\cap U=U\cap X_{f_i}$
+        for any affine open set $U$, so $ g^{-1}(\mathrm{Spec}\ A_{f_i})=X_{f_i}$. Thus, by the above discussion, $g^{-1}(\mathrm{Spec}\ A_{f_i})\to \mathrm{Spec}\ A_{f_i}$ is 
+        an isomorphism and $X$ is therefore isomorphic to $\mathrm{Spec}\ A$.
+
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $f$ is nilpotent $\Leftrightarrow $ $f$ lies in the nilradical of the ring $\Leftrightarrow$ $f$ lies in all prime ideals$\Leftrightarrow$ $D(f)=\emptyset$.
+        \item Suppose $\phi$ is injective, then for any principal open set $D(f)$, the map $\mathcal{O}_X(D(f))\to f_{*}\mathcal{O}_Y(D(f))$ is given by
+        $A_f\to B_{\phi(g)}$, which is injective, thus the map of sheaves is also injective since the principal open sets form a basis for the topology. 
+        On the other hand, if $\mathcal{O}_X\to f_{*}\mathcal{O}_Y$ is injective, take global sections then we get $A\to B$ is injective.
+        Next, since $\phi$ is injective, $\overline{f(Y)}=\overline{\{\phi^{-1}(\mathfrak{p})\vert\mathfrak{p}\in \mathrm{Spec}\ B\}}=V(\phi^{-1}(\cap\mathfrak{p}))=V(\phi^{-1}(rad(B)))=V(rad(A))=X$.
+        \item  Since $\phi$ is surjective, $A/\mathrm{ker}\ \phi\simeq B$, so for any ideal $\mathfrak{a}$ of the ring $B$, $f(V(\mathfrak{a}))=\{\phi^{-1}(\mathfrak{p})\vert \mathfrak{p}\supseteq \mathfrak{a}\}=\{\phi^{-1}(\mathfrak{p})\vert \phi^{-1}(\mathfrak{p})\supseteq \phi^{-1}(\mathfrak{a})\}$,
+        and by one-one correspondence between prime ideals of $B$ and prime ideals of $A$ containing $\mathrm{ker}\ \phi$, $f(V(\mathfrak{a}))=V(\phi^{-1}(\mathfrak{a}))$.
+        Thus, $f$ is a bijection of $Y$ and $V(\mathrm{ker}\ \phi)$, and its inverse is continuous, so is a homeomorphism onto a closed subset. 
+        Now we can compute the stalks of both sheaves easily because $f$ is a homeomorphim. For any point $\mathfrak{p}$, $(\mathcal{O}_{X})_{\mathfrak{p}}=A_{\mathfrak{p}}$ and 
+        $(f_{*}\mathcal{O}_Y)_{\mathfrak{p}}=B_{f^{-1}(\mathfrak{p})}=B_{\phi(\mathfrak{p})}$, then the morphisms on stalks are isomrophisms, so are the sheaves. 
+        \item Let $X^{'}=\mathrm{Spec}\ (A/\mathrm{ker}\ \phi)$, then $f^{'}:Y\to X^{'}$ and $g:X^{'}\to X$ compose to be the map $f$. $f^{'}(Y)$ is 
+        dense in $X^{'}$ and $X^{'}$ is homeomorphic to a closed subset of $X$, since $f(Y)$ is homeomorphic to this subset, we get a homeomorphim $f^{'}(Y)=X^{'}$.
+        Also, $f^{\sharp }$ is surjective, $g^{\sharp }$ is also surjective, so $f^{'\sharp }$ is also surjective. But it is also injective, so it is an isomorphism.
+        Thus, $f^{'}$ is an isomorphism of schemes, so $A\to B$ is surjective.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    For (i)$\Rightarrow $(ii), Suppose $\mathrm{Spec}\ A=V(\mathfrak{a})\sqcup  V(\mathfrak{b})$ with two non-proper closed subsets, then $\mathfrak{a}\cup \mathfrak{b}=A$,
+    so there exists non-nilpotent and non-unit elements $a\in \mathfrak{a}$ and $b\in \mathfrak{b}$ with $1=a+b$. Note that $\mathfrak{a}\cap \mathfrak{b}\subseteq rad(A)$, so $(ab)^N=0$
+    for some $N$. Set $a^N=m$, $b^N=n$, then $1=sm+tn$ for some $s,t\in A$. Let $e_1=sm$, $e_2=tn$, so $1=e_1+e_2$ and $e_1e_2=0$ with $e_1=e_1e_2+e_1^{2}=e_1^{2}$.
+    For (ii)$\Rightarrow $(iii), Let $A_i$ be the ideal generated by $e_i$, then $A=A_1\times A_2$ as $A$-modules, also each $A_i$ is a ring with 
+    $e_i$ the identity. 
+    For (iii)$\Rightarrow $(i), let $e_1=(1,0)$ and $e_2=(0,1)$, then any prime ideal contains $0=e_1e_2$, so it contains one of the $e_i$, then it contains the whole $A_i$, thus, it is 
+    seen as a prime ideal of the other $A_j$. So $\mathrm{Spec}\ A=V(e_1)\sqcup V(e_2)$ which is disconnected. 
+\end{problem}
+
+
+\section{First Properties of Schemes}
+\subsection{Remark on contexts}
+\begin{enumerate}
+    \item In Proposition 3.2, we essentially use the fact that being in an ideal is a local property. To be exactly, for $R$ a ring and $x\in R$, the following statements are equivalent: 
+    \begin{enumerate}[(1)]
+        \item $x\in I$.
+        \item $x\in I_{f_i}$, where $D(f_i)$ forms a cover of $\mathrm{Spec\ }R$.
+        \item $x\in I_{\mathfrak{p} }$ for all $\mathfrak{p}\in  \mathrm{Spec\ }R$ (even maximal ideals are enough).
+    \end{enumerate}
+    $(3)\Rightarrow (1)$: Consider $J=\{y\in R: yx\in I\}$. Since $x\in I_{\mathfrak{m}}$ for some maximal ideal $\mathfrak{m}$, there exists $a,b \notin \mathfrak{m}$, $i\in \mathfrak{m}$
+    such that $a(bx-i)=0$, then $abx\in I$, so $ab\in J$. But $ab\notin I$, we thus have $J \nsubseteq \mathfrak{m}$, and $J=R$.
+    \item Being a noetherian space is not enough to be a noetherian scheme, \\
+    for example, $\mathrm{Spec}\ k[x_1,x_2,\ldots]/(x_1^{2},x_2^{2},\ldots)$.
+    \item Rings of finite dimensional are usually noetherian, but the above example is not. Noetherian rings are usually finite dimensional(e.g., for local rings), but Nagata ring is a counter example. 
+    \item Irreducible but not reduced $\mathrm{Spec\ }k[x]/(x^{2})$. Reduced but not irreducible $\mathrm{Spec\ }k[x,y]/(xy)$. Reduced but not connected $\mathrm{Spec\ }k[x]/(x^{2}-x)$.
+    \item Let $G=\mathbb{Z} /4\mathbb{Z} $, $\mathbb{Z} [G]\subseteq \mathbb{Q} [G]\subseteq \mathbb{C} [G]$, where $\mathbb{Z} [G]\simeq \mathbb{Z} [x]/(x^{4}-1)$. We have the following
+    \item Open immersions are often quasi-finite(noetherian schemes). Let $Y=\mathrm{Spec\ }k[x_1,x_2,\ldots]$, $X=Y\backslash (x_1,x_2,\ldots)$. Then $X\to Y$ is not quasi-compact, since for finitely many 
+    open sets $D(f)$ with $f\in (x_1,x_2,\ldots)$ can not cover $X$.
+    \item Intersection of 2 reduce closed subschemes need not be reduced. Let $Y=\mathrm{Spec\ } k[x,y]$, $X_1=\mathrm{Spec\ }k[x,y]/(y)$, $X_2=k[x,y]/(y-x^{2})$, then $X_1\cap X_2=\mathrm{Spec\ }k[x,y]/(y,y-x^{2})\simeq \mathrm{Spec\ }k[x]/(x^{2})$.
+    \item Product of two point may not be one point, $\mathbb{Q} [i]\otimes_{\mathbb{Q} }\mathbb{Q} [i]\simeq \mathbb{Q} [i]\times \mathbb{Q}[i]$.
+    \item Suppose $K=L=\mathbb{F} _p(t)$, and $k=\mathbb{F} _p(t^{p})$, $K=k[x]/(x^{p}-T)$, and $K\otimes_{k} L\simeq L[x]/(x-t)^{p}$ which is non-reduced.
+    \item Check example 3.3.1.
+    \item Stable under base extension.
+    \item Non-principal affine subscheme.
+\end{enumerate}
+
+Group Schemes(application of fiber product)
+
+
+A group consists of a set $G$, product $\mu :G\times G\to G$, identity $e:1\to G$, inverse map $-1:G\to G$ which satisfy some axioms, and we write them in a funny way.
+\begin{equation*}
+\begin{tikzcd}
+    G\times G\times G \arrow[r,"1\times \mu" ] \arrow[d, "\mu \times 1"]& G \times G \arrow[d, "\mu"] \\
+    G\times G \arrow[r,"\mu"]& G
+\end{tikzcd}
+\qquad
+\begin{tikzcd}
+    G\times 1 \arrow[rd, equal] \arrow[r, "1\times e"] & G\times G \arrow[d,"\mu"] \\
+    & G
+\end{tikzcd}
+\qquad
+\begin{tikzcd}
+    G \arrow[r] \arrow[d]& G \times G \arrow[d] \\
+    1 \arrow[r]& G
+\end{tikzcd}
+\end{equation*} 
+
+This is a bit strange, but it makes sense for any category with products and final element. For example, we can do this in topological spaces and get topological groups.
+Therefore, we can define groups in the category of schemes over some fixed $S$. 
+If $G$ is a group scheme over $S$, we can consider morphisms from $T$ to $G$ over $S$, which form a group $G(T)$.
+If $T=\mathrm{Spec}\ R$, we write $G(R)=G(T)$, so $G$ is a functor from schemes/rings over $S$ to groups.
+
+\begin{example}
+    Let $S=\mathrm{Spec}\ \mathbb{Z} $ and $G(R)$ be the additive group of ring $R$. So $G()$ is represented by $ G=\mathrm{Spec}\ \mathbb{Z} [x]$.
+    And we get $G\times G\to G$ by $\mathbb{Z} [x]\otimes \mathbb{Z} [x]\leftarrow \mathbb{Z} [x]$ with $ x\mapsto 1\otimes x+x\otimes 1$, the inverse $x\mapsto -x$ and identity $x\mapsto 0$.
+\end{example}
+
+Now we can change base of the scheme $G$ to be over $\mathbb{F} _p$, so we get a new group scheme $G_a=\mathrm{Spec}\ \mathbb{F} _p[x]$ where the multiplication is defined similarly.
+Next, we define an additive group $\alpha _p(R)$ to be elements $x$ of $R$ with $x^p=0$ for some algebra $R$ over $\mathbb{F} _p$. So it is a functor, and we want to know if it is 
+represented by a scheme. Just note that morphisms form $\mathrm{Spec}\ R$ to $\mathrm{Spec}\ \mathbb{F} _p[x]/(x^p)$ can be identified to elements of $\alpha _p(R)$.
+$\alpha_p$ is a closed subgroup of $G_a$ defined before. Also, $\alpha _p\to \mathrm{Spec}\ \mathbb{F} _p$ is a finite morphism, so we can image $\alpha _p$ as a finite group scheme.
+We say its order equals dimension of $\mathbb{F} _p[x]/(x^p)$ as an $\mathbb{F}_p$-vector space, which is $p$.
+Also, we note that $\mathrm{Spec}\ \mathbb{F} _p[x]/(x^p)$ is not reduced and this is an example of fiber product of reduced schemes giving non-reduced schemes. 
+
+
+There are other ways to produce groups of order $p$. Consider sets $\mathbb{Z} /p\mathbb{Z}$ consisting of $p$ discrete points and the ring $\mathbb{Z} [a_1,\cdots, a_p]/(a_ia_j,a_i^2-a_i)$.
+But note that $\mathbb{Z} /p\mathbb{Z} (R)$ need not have $p$ points: $R$ may have idempotents not equaling 0 and 1.
+
+
+Let $G_m(R)=R^{\times }$, which is represented by $\mathrm{Spec}\ \mathbb{Z} [x,x^{-1}]$, and $G_m\times G_m\to G_m$ is given by $x\mapsto x\otimes x$.
+Let $\mu _p$ be $p$-th roots of unity, which is represented by $\mathrm{Spec}\ \mathbb{Z} [x]/(x^p-1)$, then reduce it by mod $p$, which is $\mathrm{Spec}\ \mathbb{F}_p [x]/(x^p-1)$.
+
+Next for a ring $R$, suppose $\mathrm{Spec}\ R$ is a group scheme, then we have maps $R\otimes R\to R$, $1\to R$, $R\to R\otimes R$ and $R\to 1$.
+When $R$ is a finite dimensional vector space over field $k$, then we can dualize these maps, so $R^{*}$ is still a group scheme.  Then the dual of $\alpha _p$, $\mu _p$, and $\mathbb{Z} /p\mathbb{Z} $ 
+are $\alpha _p$, $\mathbb{Z} /p\mathbb{Z} $, $\mu _p$ respectively, which is called Cartier duality.
+
+ 
+
+
+\subsection{Solution to exercises}
+\begin{problem}
+    The ``if'' part comes directly from definition. For the converse, suppose there is an affine open cover of $Y$ by $\{V_i=\mathrm{Spec}\ B_i\}$ and 
+    $f^{-1}(V_i)$ is covered by affine open subsets $U_{ij}=\mathrm{Spec}\ A_{ij}$ where $A_{ij}$ is a finitely generated $B_i$-algebra. For any affine 
+    open set $V=\mathrm{Spec}\ B$ in $Y$, $f^{-1}(V)$ is covered by open sets $f^{-1}(V_i \cap V)$. 
+    
+    Now suppose $Y=\mathrm{Spec}\ A_1 $ and $Z=\mathrm{Spec}\ A_2$ are both affine open subsets of a scheme $X$, and $x\in Y\cap Z$.
+    Choose affine open neighbourhoods  $D_2(g)\subseteq D_1(f)\subseteq Y\cap Z$  with $g\in A_2$ and $f\in A_1$, then we can restrict $g$ to $D_1(f)$,
+    so its in the form $h/f^n$ for some $h\in A_1$, then $D_1(fh)=\{x\in D_1(f)\vert h_x\notin \mathfrak{m}_x\}=\{x\in D_1(f)\vert g_x\notin \mathfrak{m}_x\}=D_2(g)$
+    since $f$ is invertible in $D_1(f)$. So we find an affine open neighbourhood which is principal in both affine subschemes. 
+    
+    Each $f^{-1}(V_i \cap V)$ is also covered by affine open sets $f^{-1}(\mathrm{Spec}\ {B_i}_g)$ for some $g \in B_i$, where $\mathrm{Spec}\ {B_i}_g$ lies in $V_i \cap V$ and ${B_i}_g=B_h$ for some $h \in B$.
+    Note that $f^{-1}(\mathrm{Spec}\ {B_i}_g)$ is covered by $\mathrm{Spec}\ {A_{ij}}_g $, here we use the same $g$ to denote the image of $g$ in $B_{i}\to A_{ij}$ for simplicity. 
+    Now ${A_{ij}}_g$ is a finitely generated ${B_i}_g$-algebra and $B_h$-algebra, thus $B$-algebra.
+\end{problem}
+
+\begin{problem}
+    The ``if'' part follows from definition. For the ``only if part'', assume that there is an affine open cover $\{V_i=\mathrm{Spec}\ B_i\}$ of $Y$ such that their inverse images are quasi-compact.
+    For every affine open set $V \subseteq Y$, $f^{-1}(V)$ is covered by finitely many $f^{-1}(V\cap V_i)$ since $V$ itself is quasi-compact. 
+    Each $f^{-1}(V\cap V_i)$ is covered by $f^{-1}(\mathrm{Spec}\ {B_i}_b)$ for some $b \in B_i$. So $f^{-1}(V)$ is covered by finitely 
+    many $f^{-1}(\mathrm{Spec}\ {B_i}_b)$ because $V$ is quasi-compact. Suppose $f^{-1}(V_i)$ is covered by finitely many $\mathrm{Spec}\ A_{ij}$, 
+    thus $f^{-1}(\mathrm{Spec}\ {B_i}_b)$ is covered by finitely many $\mathrm{Spec}\ {A_{ij}}_b$ where this $b$ also denotes the image of $b$ in $A_{ij}$. 
+    As a result, $f^{-1}(V)$ is finitely union of quasi-compact set and is quasi-compact.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Suppose the morphism $f$ is of finite type, then it is of course locally of finite type. There is a cover of $Y$ by affine open sets
+        $V_i$ and $f^{-1}(V_i)$ is covered by finitely many affine open sets, thus $f^{-1}(V_i)$ is quasi-compact. So $f$ is also quasi-compact.
+        On the other hand, if $f$ is locally of finite type and quasi-compact, there is an affine open cover $V_i$ of $Y$ such that $f^{-1}(V_i)$
+        is covered by affine open sets with conditions on finitely generation. Since $f$ is quasi-compact, we can choose finite many of them to 
+        cover $f^{-1}(V_i)$, thus $f$ is of finite type.
+        \item  The ``if'' part follows from definition. For the converse, if $f$ is of finite type, then it is locally of finite type and quasi-compact.
+        So for any affine open set $V$, $f^{-1(V)}$ can be covered by finite open affine schemes $\mathrm{Spec}\ A_j$ such that $A_j$ is a finitely 
+        generated $B$-algebra.
+        \item Suppose $f^{-1}(V)$ is covered by finitely many affine open sets $U_i=\mathrm{Spec}\ A_i$, each finitely generated $B$-algebra. For any affine 
+        open set $U=\mathrm{Spec}\ A$, there is a covering of it by finitely many $\mathrm{Spec}\ A_{g_j}$ for some $g_j \in A$ such that $\mathrm{Spec}\ A_{g_j} \subseteq \mathrm{Spec}\ A_j\cap \mathrm{Spec}\ A$.
+        So $A_{g_j}$ is a finitely generated $B$-algebra. We need to show that $A$ is a finitely generated $B$-alegbra. Suppose $\{\mathrm{Spec}\ A_{g_j}\}_{j=1}^{n}$
+        covers $\mathrm{Spec}\ A$, which means that $g_1,\cdots, g_n$ generate the unit ideal. We have $1=\sum_{i=1}^n s_ig_i$ for some $s_i \in A$. Since $A_{g_j}$ is a finitely generated $B$-algebra, we assume
+        that it is generated by $(a_{j1}/g_j^{r_{j1}}, \cdots,a_{jk_j}/g_j^{r_{jk}})$ as a $B$-algebra. We claim that $A$ is generated as a $B$-algebra by 
+        all $a_{js},g_j,s_j$, which is of finite number. For any $a \in A$, its image in $A_{g_j}$ is written as polynomial in $a_{jl}/g_j^{r_{jl}}$
+        with coefficient in $B$, thus $ag_j^{N_j}$ is written as polynomial in $a_{jl}g_j^{t_{jl}}$ with coefficient in $B$ where the $N_j$ can be chosen
+        to be a certain $N$ for all $j$. Again we have $a=\sum_{i=1}^n p(s_1,\cdots,s_n,g_1,\cdots g_n)g_i^N a$, where the $p(\cdot)$ is a polynomial in $\mathbb{Z}[x] $.
+        As a result, $A$ is a finitely generated $B$-algebra.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    The ``if'' part follows from definition. For the converse, suppose there is an affine open cover of $Y$ by $V_i=\mathrm{Spec}\ B_i$ such that $f^{-1}(V_i)=\mathrm{Spec}\ A_i$
+    is still affine and $A_i$ is a finitely generated $B_i$-module. Now for any affine open set $V=\mathrm{Spec}\ B$, $f^{-1}(V)$ is covered by finitely many
+    $f^{-1}(V_i\cap V)$. For each $V_i$, we can take $\mathrm{Spec}\ {B_i}_g \subseteq V_i \cap V$ that is both principal in $V_i$ and $V$, so $\mathrm{Spec}\ {B_i}_g=\mathrm{Spec}\ {B}_h$. 
+    Then $f^{-1}(\mathrm{Spec}\ {B_i}_g)=\mathrm{Spec}\ {A_i}_g \subseteq f^{-1}(V_i\cap V)$.
+    Since these $\mathrm{Spec}\ {B_i}_g $ cover $V$, we can choose finite of them. So finite many $\mathrm{Spec}\ {A_i}_g$ can cover $f^{-1}(V)$. 
+
+    Now let $X^{'}=f^{-1}(V)$ which is an open subscheme of $X$. For $h \in \Gamma(V,\mathcal{O} _V)$, we also denote its image in $\Gamma(X^{'},\mathcal{O}_{X^{'}})$
+    by $h$ as we have done before. Then $X^{'}_h=f^{-1}(V_h)=f^{-1}(\mathrm{Spec}\ B_h)=f^{-1}(\mathrm{Spec}\ {B_i}_g)=\mathrm{Spec}\ {A_i}_g$.
+    So, $X^{'}$ is covered by finitely many $X_h$, and each of which is affine open, so $X^{'}$ is affine, equal to $\mathrm{Spec}\ A$ for some $A$.
+
+    $A$ has already had the structure of $B$-algebra by the previous problem. Then we need to prove that $A$ is a finitely generated $B$-module.
+    Now we can assume $\{A_{g_i}\}_{i=1}^n$ are a finitely generated $B_{g_i}$-modules and $g_1, \cdots ,g_n$ generate the unit ideal both in $B$ and $A$.
+    Then suppose $A_{g_i}$ is generated by $(a_{j1}/g_j^{r_{j1}}, \cdots,a_{jk_j}/g_j^{r_{jk}})$ as $B_{g_i}$-module. 
+    For any $a \in A$, its image in $A_{g_i}$ can be written as linear combination of the above elements with coefficient in $B_{g_i}$. Thus, there is 
+    an $N$ independent of $i$ such that $ag_i^{N}$ is written as linear combination of $a_{jl}$ with coefficient in $B$. Since $1=\sum_{i=1}^n s_ig_i^N$ for some $s_i \in B$, 
+    We have $a=\sum_{1=1}^n s_i g_i^Na$, which means that $a$ can be written as $B$-linear combination of $a_{jl}$. So $A$ is a finitely generated $B$-module.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item For any point $y\in Y$, choose an affine open neighbourhood $V=\mathrm{Spec}\ B$. By previous problem, the inverse image $f^{-1}(V)$ is affine, 
+        equal to $\mathrm{Spec}\ A$. Thus, we just need to show that for a map of rings $g: B \to A$ such that $A$ is a finite $B$-algebra, for any prime $\mathfrak{p} \in B$
+        there are finitely many prime $\mathfrak{q} \in A$ such that $g^{-1}(\mathfrak{q})=\mathfrak{p}$. First we take the localization by $\mathfrak{p}$ and
+        get map $B_{\mathfrak{p}}\to A_{\mathfrak{p}}$. Then we take quotient by $\mathfrak{p}B_\mathfrak{p}$ and get a map $A_{\mathfrak{p}} / \mathfrak{p}A_\mathfrak{p} \to B_{\mathfrak{p}}/\mathfrak{p}B_\mathfrak{p}$.
+        Now there are only finitely many prime ideals in $B_{\mathfrak{p}}/\mathfrak{p}B_\mathfrak{p}$ because it is a finite algebra over field which is artinian.
+        \item Take an affine open cover $\{V_i=\mathrm{Spec}\ B_i\}$ of $Y$, then its inverse image $\{ f^{-1}(V_i)=\mathrm{Spec}\ A_i\}$ also forms an affine open cover of $X$.
+        To prove $f$ is closed, we just need to prove that $f$ is closed when restricted to the open cover $\{ f^{-1}(V_i)=\mathrm{Spec}\ A_i\}$. Now the map
+        is determined by the map of rings $B \to A$ such that $A$ is a finite $B$-algebra. For any closed set $V(\mathfrak{a}) \subseteq \mathrm{Spec}\ A$, it
+        is mapped to $\mathrm{Spec}\ f(B)$ first, which is homeomorphic to a closed subset of $\mathrm{Spec}\ B$. So $V(\mathfrak{a})$
+        is mapped to the set $\{ \mathfrak{p} \cap \mathrm{im}\ B \vert \mathfrak{p}\in V(\mathfrak{a})\}$, but for any prime $\mathfrak{q} \supseteq f^{-1}(\mathfrak{a})$
+        there is a prime $\mathfrak{p} \subseteq A$ such that $\mathfrak{p} \cap \mathrm{im}\ B=\mathrm{im}\ \mathfrak{q}$ since $A$ is integral over $\mathrm{im}\ B$, of course this $\mathfrak{p} \supseteq \mathfrak{a}$.
+        So the image of $V(\mathfrak{a})$ is $V(f^{-1}(\mathfrak{a})) \subseteq \mathrm{Spec}\ B$ which is closed. 
+        \item Take the map from the affine line with some point $P$ doubled to the affine line.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Since $X$ is an integral scheme, for any affine open neighbourhood $V$ of $\xi $, $\Gamma(V,\mathcal{O} _X)$ is an integral domain, and $\xi$ is 
+    still its generic point, thus $\xi=(0)$ in $\Gamma(V,\mathcal{O} _X)$. The local ring $\mathcal{O} _{\xi}$ is isomorphic to $\Gamma(V,\mathcal{O} _X)_{(0)}$
+    which is the localization of an integral domain at $(0)$ and is a field. For any affine open set $U=\mathrm{Spec}\ A$, by our discussion $K(X)\cong A_{(0)}=Frac(A)$.
+\end{problem}
+
+\begin{problem}
+    
+\end{problem}
+
+\begin{problem}
+    Firstly, we choose an affine open cover $\{U_i=\mathrm{Spec}\ A_i\}$ of $X$. For the affine open subset $Spec(A_{i_f})$ for some $f \in A_i$, we find 
+    that its normalization is $Spec(\widetilde{A_{i_f}} )$ which equals to $Spec(\widetilde{A_i}_f)$, because normalization and localization commutes.
+    Thus, we can glue $\widetilde{U_i}$ and $\widetilde{U_j}$ together: take an affine open cover of $U_i \cap U_j$ and the union of their normalization
+    is still an open subset contained in $\widetilde{U_i}$ and $\widetilde{U_j}$, after identifying them, we get a scheme $\widetilde{X}$.
+    $\widetilde{X}$ is normal and reduced because each $\widetilde{A}$ is. Also, any two of the affine open subsets $Spec(\widetilde{A_{i}})$ intersect, and 
+    they are all irreducible, so the whole $\widetilde{X}$ is irreducible thus normal and integral.
+    There exists map $Spec(\widetilde{A_{i}}) \to Spec(A_{i})$ for each $i$, and we can glue them in the same way above, thus we have a map $\widetilde{X} \to X$.
+    For any dominant morphism $f: Z \to X$, where $Z$ is a normal integral scheme, we can choose an affine open subset $\widetilde{U}=\mathrm{Spec}\ \widetilde{A} \subseteq X$
+    and an affine open subset $V= \mathrm{Spec}\ B$ in $Z$ such that it is contained in the preimage of $U$. Thus, we have homomorphism of rings
+    $A \to B$ and $A \to \widetilde{A}$ both injective because of the morphism of scheme is dominant, and $\widetilde{A}$ is integral over $A$, but $B$ is 
+    the integrally closed, so $\widetilde{A}$ can be viewed as contained in $B$.
+    If $X$ is of finite type over some field $k$, thus $A$ is a finitely generated $k$-algebra, then its integral closure is a finitely generated $k$-module, 
+    so $\widetilde{X}$ is a finite morphism over $X$.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $\mathrm{Spec}\ k[x]\times _{\mathrm{Spec\ }k} \mathrm{Spec\ }k[x] \simeq \mathrm{Spec\ }k[x] \otimes_k k[y] \simeq \mathrm{Spec\ }k[x,y]$.
+        The underlying point set of $\mathrm{Spec\ }k[x,y]$ is different from the product of the underlying point sets of the factors, for example, 
+        the point $(x+y)$ is not in the product of factors.
+        \item $\mathrm{Spec\ }k(s) \times_{\mathrm{Spec\ }k} \mathrm{Spec\ }k(t) \simeq \mathrm{Spec\ }k(s)\otimes_k k(t)\simeq \mathrm{Spec\ } U^{-1}k[s,t]$, 
+        where $U$ consists of all non-zero polynomials of form $p(s)q(t)$.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Choose an affine open neighbourhood $U =\mathrm{Spec\ }A$ of $y$, and choose an affine open cover $V_i =\mathrm{Spec\ }B_i$ of $f^{-1}(U)$.
+        Now the fiber product $X_y$ is covered by $V_i \times_U \mathrm{Spec\ }k(y)$. Since the morphism $\mathrm{Spec\ }k(y) \to Y$ is the natural morphism, which is 
+        determined by the relation $Frac(A/y)=k(y)$, where $y$ is a prime ideal of $A$. We also have $B \otimes_A k(y)=B_i \otimes_A (A/y)_{(0)}= (B_i/B_iy)_{A\setminus y}$,
+        where the last term means that quotient $B$ by the image of $y$ in $B$ and then localize by the image of $A\setminus y$ in it.
+        Any prime of this ring is described by $\mathfrak{p} \subseteq B_i$ such that $\mathfrak{p} \supseteq B_iy$ and $\mathfrak{p} \cap im(A\setminus y)=\emptyset $.
+        This is equivalent to that the inverse image of $\mathfrak{p} \subseteq B_i$ in $A$ is $y$. We now have a bijective map from
+        $V_i \times_U \mathrm{Spec\ }k(y)$ to $f^{-1}(y) \cap V_i$. Besides, both topology is induced by that of $\mathrm{Spec\ }B_i$, 
+        so it is a homeomorphim. Then glue these $V_i$ together, and we get a homeomorphism from $X_y$ to $f^{-1}(y)$.
+        \item For $y=(x-a)$ with $a \neq 0$, $X_y=\mathrm{Spec\ }k[s,t]/(s-t^2) \times_{\mathrm{Spec\ }k[s]} \mathrm{Spec\ }k(y)$, where $k(y)$ is 
+        the residue field with $k[s]$-module structure given by $s \mapsto a$. So $X_y$ is isomorphic to $\mathrm{Spec\ }k[t]/(a-t^2)$ consisting of 
+        two points $(t-\sqrt{a} )$ and $(t+\sqrt{a})$, with residue field $k$. When $a=0$, $X_y = \mathrm{Spec\ }k[t]/t^2$ consisting of one points $(t)$
+        which is non-reduced. When $y=(0)$, the residue field at $y$ is $k(s)$, so $X_y = \mathrm{Spec\ } k[s,t]/(s-t^2) \otimes_{k[s]} k(s) \simeq \mathrm{Spec\ }k(s)[t]/(s-t^2)$.
+        So $X_y$ is a one point scheme since $(s-t^2)$ is a maximal ideal. Also, the residue field is a field extension over $k(y)$ of degree 2.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item To show that a morphism $f: X \to Y$ is a closed immersion, we just need to show that for an open cover $\{V_i\}$ of $Y$, $f^{-1}(V_i) \to V_i$
+        is a closed immersion. We can again take an open cover $U_{ij}$ for each $f^{-1}(V_i)$ and show that $U_{ij} \to V_i$ is a closed immersion.
+        Now we can reduce the problem to the case that $X=\mathrm{Spec\ }B$, $Y=\mathrm{Spec\ }C$, $X^{'}=\mathrm{Spec\ }A$. $Y \to X$ is a closed 
+        immersion means that $\mathcal{O} _X \to f_{*}\mathcal{O} _Y$ is surjective, and $Y$ is homeomorphic to a closed subset of $X$. Thus, the homomorphism
+        of rings $B \to C$ is surjective by previous problem. The fiber product $X^{'} \times_{X} Y$ is isomorphic to $\mathrm{Spec\ }A \otimes_B C$, and 
+        the homomorphism of rings: $A \to A \otimes_B C$ is surjective. So the fiber product is a closed immersion to $X^{'}$.
+        \item Take an affine open set $U=\mathrm{Spec\ }A$ with non-empty intersection with $Y$, then $U\cap Y\simeq \mathrm{Spec\ } A/\mathfrak{a}$
+        with $\mathfrak{a}$ radical. For any other closed scheme $Y^{'}$ with the same underlying space, we also have $U\cap Y^{'} \simeq \mathrm{Spec\ } A/\mathfrak{b}$
+        with $V(\mathfrak{b})=V(\mathfrak{a})$. So $A\to A/\mathfrak{a}$ factor through $A/\mathfrak{b}$, which gives a morphism of schemes, and we 
+        can glue them together. 
+        \item We still work locally, take an affine open set $U=\mathrm{Spec\ }A$ of $X$, and $V=\mathrm{Spec\ }B$ of $Z$ such that $f$ maps 
+        $U$ into $V$, then we let $W=A/\mathfrak{a}$ where $\mathfrak{a}$ is the kernel of the map $A\to B$. We can glue them together to become
+        a closed scheme because localization commutes with quotient. For any other closed scheme with the same property, it will be factored
+        through since it is clear on rings. If $Z$ is reduced, then $\mathfrak{a}$ is radical, so $Y$ is equipped with reduced induced structure
+        and $f(Z)$ is dense in it. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since $\phi$ is surjective and preserving degrees, $\phi(S_+)=T_+$, so $U=\mathrm{Proj\ }T$. Take an affine open set $D_+(f)$
+        of $\mathrm{Proj\ }S$, then its inverse image is $D_+(\phi f)\subseteq \mathrm{Proj\ }S$. Since $S_{(f)}\to T_{(\phi f)}$ is surjective,
+        it gives a closed immersion locally, and the open sets cover $\mathrm{Proj\ }T$, so $f$ is a closed immersion.
+        \item Since $(S/I)_d\simeq (S/I^{'})_d$ for $d\geqslant d_0$, so the two projective scheme are isomorphic.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Suppose $f: X\to Y$ is a closed immersion, then for any affine open set $U=\mathrm{Spec\ }A$ of $Y$, $f: f^{-1}(U)\to U$ is give by
+        morphism of rings $A\to A/\mathfrak{a}$ for some ideal $\mathfrak{a}$, which means that $f$ is of finite type.
+        \item Suppose $f: X\to Y$ is an open immersion, then for any affine open set $U=\mathrm{Spec\ }A$ of $Y$, $f^{-1}(U)$ is covered by affine 
+        open schemes isomorphic to $\mathrm{Spec\ }A_g$ for some $g\in A$, so it is locally of finite type. Thus, $f$ is of finite type since it
+        is quasi-compact.
+        \item Suppose there are two morphisms of finite type $f: X\to Y$ and $g: Y\to Z$, then for any affine open set $U=\mathrm{Spec\ }A$ in $Z$, 
+        $g^{-1}(U)$ is covered by finitely many affine open sets $V_i=\mathrm{Spec\ }B_i$ with each $B_i$ a finitely generated $A$-algebra. 
+        Again, $f^{-1}(V_i)$ is covered by finitely many affine open sets $W_i=\mathrm{Spec\ }C_{ij}$ with each $C_{ij}$ a finitely generated $B_i$-algebra, 
+        which is also a finitely generated $A$-algebra. So, $g\circ f$ is of finite type. 
+        \item Suppose $f: X\to Y$ is of finite type, and $g: Y^{'}\to Y$ is any morphism. For any affine open set $U=\mathrm{Spec\ }A$ of $Y$, 
+        $g^{-1}(U)$ is covered by affine open sets of $Y^{'}$, which form an affine open cover of $Y^{'}$ as we vary $U$, and we choose one: $W=\mathrm{Spec\ }C$.
+        $f^{-1}(U)$ is covered by finitely many affine open sets $V_i=\mathrm{Spec\ }B_i$ with each $B_i$ a finitely generated $A$-algebra.
+        Then the inverse image of $W$ in the fiber product $X\times_{Y}Y^{'}$ is covered by $V_i\times_U W\simeq \mathrm{Spec\ }W\otimes_A B_i $ which is 
+        a finitely generated $W$-algebra. So, being of finite type is stable under base change.
+        \item We use the same way as above, and tensor product of finitely generated algebra is still finitely generated.
+        \item $Y$ has a cover of affine open sets that each affine open set is mapped into an affine open set in $Z$, we choose one affine open set 
+        $U=\mathrm{Spec\ }B$ in $Y$ that maps into $V=\mathrm{Spec\ }A$ in $Z$. Since $g\circ f$ is of finite type, $ (g\circ f)^{-1}(V)$ is covered
+        by finitely many affine open sets $W_i=\mathrm{Spec\ }C_i$ in $X$ and each $C_i$ is a finitely generated $A$-algebra. $f^{-1}(U)\subseteq \cup _i W_i$ 
+        so it can be covered by $\mathrm{Spec\ }C_{ig_{ij}}$ with $g_{ij}\in C_i$, where $C_{ig_{ij}} $ is also a finitely generated $A$-algebra.
+        Since $f$ is quasi-compact, finite of them is enough. 
+        \item $X=f^{-1}(Y)$, so $X$ is quasi-compact. $X$ is locally noetherian because finitely generated algebra over noetherian ring is still noetherian. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Let $X$ be a scheme over $k$, then the inverse image of $(0)$ is covered by finitely many affine open sets $U=\mathrm{Spec\ }A$ of $X$, with each $A$
+    a finitely generated $k$-algebra. The closed points are closed in each $U$, and thus corresponds to maximal ideal of $A$. But each principal 
+    open sets $D(f)$ contains a maximal ideal, here we used the facts of Jacobson rings. So closed points in $U$ are dense. These closed points are 
+    also closed in $X$, because if $x$ lies in the intersection of two affine open sets $\mathrm{Spec\ }A_1$, $\mathrm{Spec\ }A_2$, and closed in 
+    $\mathrm{Spec\ }A_1$, we can choose a smaller affine open set $\mathrm{Spec\ }A_{2f}$ of $x$. $x$ is closed in it, and $A_{2f}$ is still 
+    a finitely generated $k$-algebra. But inverse image of maximal ideals are still maximal under morphism of finitely generated $k$-algebras.
+    So, $x$ is also closed in $\mathrm{Spec\ }A_2$. 
+
+
+    Closed points in the spectrum of a discrete valuation ring is not dense.
+
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $(i)\Rightarrow (ii)$: If $X\times_{k}k_s$ is reducible, then $X\times_k k_s\times _{k_s}\overline{k}$ is also reducible, but it 
+        equals to $X\times_{k}\overline{k}$, which is irreducible. $(iii)\Rightarrow (i)$ is trivial. 
+        For $(ii) \Rightarrow (i)$:
+        \item         
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Suppose $\mathcal{P} $ does not hold for $X$, then it does not hold for some proper subset $V_1$ of $X$, or it will also hold for $X$ by assumption. 
+    Thus, we get a strictly decreasing chain of closed subsets, contradicting the noetherian property.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item If $X$ is a noetherian scheme, then $sp(X)$ is a noetherian topological space, and every closed irreducible subset has a unique generic point, 
+        so $sp(X)$ is a Zarisiki space. 
+        \item If some minimal nonempty closed subset consists of more than one point, then it contains an irreducible closed subset with a unique 
+        generic point. The closure of any other point in the irreducible component is a proper closed subset, which is a contradiction.
+        \item Suppose the two distinct points are $x$ and $y$. If $x\in \overline{\{y\}}$, then $ \overline{\{x\}}\subsetneq \overline{\{y\}}$, so the open set 
+        $X\setminus \overline{\{x\}}$ is an open set only contains $y$. If $x\notin \overline{\{y\}}$, $X\setminus \overline{\{y\}}$ is an open set only contains $x$. 
+        \item Since $X$ is irreducible, its generic point is dense, so every open subset of $X$ contains this point. 
+        \item Suppose $x$ is the minimal point, if it is not closed, then there is a point in its closure, contradiction. Suppose $y$ is maximal, if $\overline{y}$ is 
+        not an irreducible component of $X$, then the generic point of the component will generalize $y$. 
+
+        If $x_1$ is in  a closed subset and $x_1 \leadsto x_0$, so $x_0\in \overline{\{x_1\}}$, and in the closed set.
+        \item Suppose there is a chain of closed sets in $t(X)$: $t(X_1)\supseteq t(X_2)\supseteq \cdots $, then we can replace each $X_i$ by the closure
+        of the union of irreducible closed subsets in $t(X_i)$ to get $X_i^{'}$, and $t(X_i)=t(X_i^{'})$, $X_i^{'}\subseteq X_{i-1}^{'}$. Since $X$ is noetherian, 
+        the $X^{'}_i$ will be stable, so is $t(X_i)$. Then let $t(X)$ be a non-empty irreducible closed subset, then $X$ is irreducible, or $t(X)=t(X_1\cup X_2)=t(X_1)\cup t(X_2)$. 
+        Now $X$ is the unique generic point of $t(X)$. 
+
+        If $X$ is Zarisiki, then for any $V\in t(X)$, $V=\overline{\{x\}}$ for some $x$, we define the map $f: t(X)\to X$ by $V=\mapsto x$, which is well-defined
+        since generic point is unique. $f$ is the inverse of $\alpha$, and $\alpha$ gives bijection of open sets, so both are continuous, and $t(X)$ is homeomorphic to $X$. 
+        On the other hand, if $X$ is homeomorphic to $t(X)$, and $t(X)$ is Zarisiki, so is $X$. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Finite disjoint union of locally closed subsets is constructible by definition. Constructible is the smallest family $\mathcal{F}  $ satisfying some
+        conditions, and finite union of locally closed subsets satisfy them, where we just need to prove complement of finite disjoint union of locally closed subsets can still be 
+        written as finite disjoint union of locally closed subsets. The complement is finite intersection of locally closed subsets, so we reduce to the case of one 
+        locally closed subsets. For $U$ open and $V$ closed sets, we have $(U\cap V)^{c}=U^{c}\cup V^{c}=(V^{c}\cap U) \cup U^{c}$. 
+        So constructible sets must be locally closed. 
+        \item Since $X$ is irreducible, We only consider the case that the constructible subset is locally closed, then it is of the form $U\cap V$ for some open subset $U$
+        and closed subset $V$, so $X=\overline{U\cap V}\subseteq V$. Therefore, $V=X$, and the non-empty open set is $U$ containing the unique generic point. 
+        \item The only if part comes from definition, for the if part, suppose $S$ is constructible and locally closed but not closed. Then it is of the form $U\cap V$, 
+        and $V$ could be written as finite union of irreducible closed sets of $X$, there exists one $V_i$ such that $V_i \nsubseteq U$. But $V_i\cap U$ is open 
+        in $V_i$, thus containing the unique generic point of $V_i$, say $x_i$. So $x_i\in U\cap V$, but there exists points in $\overline{x_i}$ not in $U\cap V$, so 
+        it is not stable under specialization, a contradiction. And so the statement for open sets is also true by taking complement. 
+        \item Since $f$ is continuous, the inverse image of open set is still open, so the conclusion follows. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since $X$ is noetherian, it is finite union of irreducible closed subsets, so we reduce to the irreducible case. Note that 
+        $X$ and $X_{red}$ are homeomorphic as topological spaces, so we reduce to morphism $X_{red}\to Y_{red}$. So we consider the case of integral 
+        noetherian schemes, $Y$ can be covered by finitely many affine open sets, if the intersection of $f(X)$ with each open set is locally closed, 
+        $f(X)$ will also be locally closed, because there are only finite open sets. Thus, $X$ can be also chosen to be affine, and with image in an 
+        affine set $Y$. We let $Z$ be the scheme theoretic image of $f$, so $f$ can be dominant. 
+        \item See 5.23 in Atiyah's Commutative Algebra.
+        \item It suffices to prove that for any closed set $Z$ in $Y$, and if for any proper closed subset $W$ of $Z$, $f(X)\cap W$ is constructible in $Y$, 
+        then $f(X)\cap Z$ is also constructible. If $f(X)\cap Z=f(f^{-1}(Z))$ is dense in $Z$, there is a non-empty open subset in it, say $U$, 
+        so $f(X)\cap Z=U\cup ((f(X)\cap Z) \backslash U)$, which is constructible by assumption. If $f(X)\cap Z$ is not dense in $Z$, then let 
+        $V$ be the closure of $f(X)\cap Z$, $V\cap Z \cap f(X)=f(X)\cap Z$ is constructible by assumption. So by noetherian induction, we get the result.
+        \item Define the morphism of varieties $\mathbb{A} ^{1}\to \mathbb{P} ^{2}$: $x\mapsto (x:1:0)$.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since $X$ is irreducible, we can choose an affine open set $U=\mathrm{Spec\ }A$, where $A$ is a finitely generated $k$-algebra, containing $P$, with $\dim U=\dim X$. 
+        Also, $\dim U=\dim A$. Since $P$ is a closed point, corresponding to a maximal ideal $\mathfrak{m}$ of $A$. Now $\dim A=\text{height}\ \mathfrak{m}+\dim A/\mathfrak{m}$, 
+        so $\dim \mathcal{O} _{P}=\dim A_{\mathfrak{m}}=\text{height}\ \mathfrak{m}=\dim A$.
+        \item We have $\dim X=\dim \mathcal{O} _{P}=\text{tr.d.}\ \mathrm{Frac}(\mathcal{O} _{P})/k=\text{tr.d.}\ K(X)/k$.
+        \item By definition, $\mathrm{codim }(Y,X)=\inf_{Z\subseteq Y}\ \mathrm{codim}(Z,X) $, where $Z$ is closed irreducible subsets of $Y$.
+        For any closed irreducible subsets $Z$, it corresponds to a prime ideal $\mathfrak{p}$ in $U=\mathrm{Spec\ }A$, and $\mathrm{codim}(Z,X)=\mathrm{height}\ (\mathfrak{p})=\dim A_{\mathfrak{p}}=\dim \mathcal{O} _{\mathfrak{p},X} $.
+        So, $\mathrm{codim }(Y,X)=\inf \{\dim \mathcal{O} _{P,X}: P\in Y\}$.
+        \item Assume $Y=V(\mathfrak{a})$, then $\dim Y=\sup_{\mathfrak{a}\subseteq \mathfrak{p}}\dim A/\mathfrak{p}$. We also have $\dim X=\dim A=\dim A/\mathfrak{p}+\mathrm{height}\ \mathfrak{p}$, 
+        so $\mathrm{codim\ }(Y,Z)=\inf_{\mathfrak{a}\subseteq \mathfrak{p}} \mathrm{heihght\ }\mathfrak{p}=\dim A-\sup_{\mathfrak{a}\subseteq \mathfrak{p}}\dim A/\mathfrak{p}=\dim A-\dim Y$.
+        \item Since $X$ is irreducible and $U$ is dense in $X$.
+        \item Consider the projection $X\times_{k}k^{'}\to X$, locally it is like $U^{'}=U\times_{k}k^{'}\to U$, where $U\mathrm{Spec\ }A$. For any irreducible component
+        $Y$ intersecting $U^{'}$, $\dim Y=\dim Y\cap U^{'}$, but $\dim A\otimes_k k^{'}=\dim A$, so it has the same dimension with $X$.
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    For (a), Consider the maximal ideal $\mathfrak{m}^{'}=(ut-1)$, where $\mathfrak{m}=(u)$ is the maximal ideal of $R$. This is maximal because 
+    $R[t]/\mathfrak{m}^{'}\simeq R[u^{-1}]$ which is a field. Then $\dim \mathcal{O} _{\mathfrak{m}^{'}}=\mathrm{height\ }\mathfrak{m}^{'}=1$,
+    but $\dim X=\dim R[t]=\dim R+1=2$. For (d), choose $Y$ to be the closed set $V(\mathfrak{m}^{'})$, 
+    For (e), choose $U=\mathrm{Spec\ }R[t]_{(t)}$, then $\dim U=1$. 
+\end{problem}
+
+\begin{problem}
+     \begin{enumerate}[(a)]
+        \item Consider the chain of distinct irreducible closed subsets $Z\subseteq Z_1\subseteq Z_2\subseteq \cdots$. We let 
+        the generic point of $Z$ be $\eta$, since $f(Z)$ contains the generic point of $Y^{'}$, $\overline{f(Z)}\supseteq \overline{\eta^{'}}=Y^{'}$, 
+        we have $f(Z)=Y^{'}$ and $f(\eta)=\eta^{'}$. Then $Y_1=\overline{f(Z_1)}$ is also irreducible, let $\eta_1$ be its generic point, $eta_1\neq \eta$. 
+        Also, $\overline{f(Z_1)}=\overline{f(\eta_1)}=Y_1$, so $f(\eta_1)$ is the generic point of $Y_1$, $Y_1$ is different from $Y$, because generic point is unique. 
+        So we get a chain of distinct irreducible closed subsets in $Y$, each corresponds to an irreducible closed set in $X$, so $\mathrm{codim}(Z,X)\leqslant \mathrm{codim}(Y^{'},Y)$.
+        \item For any irreducible component $Z$ of $X_y$, we have $\mathrm{codim}(Z,X_y)\leqslant \mathrm{codim}(Y^{'},Y)$, so $\dim Z=\dim X_y-\mathrm{codim}(Z,X_y)\geqslant \dim X_y-\mathrm{codim}(Y^{'},Y)$.
+        But $\dim X_y\leqslant \dim X$, so $\dim Z\geqslant e$.
+        \item 
+     \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Since $\alpha$ gives a bijection of open sets between $V$ and $t(V)$, so we could consider locally, but both are just tensor product of 
+    corresponding coordinate rings. 
+\end{problem}
+
+
+\section{Separated and Proper Morphisms}
+\subsection{Remark on contexts}
+\begin{enumerate}
+    \item We say that a morphism $X\to S$ is quasi-separated if $X\to X\times_S X$ is quasi-compact.
+    \item (non-separated morphism) Let $X_1=X_2=\mathrm{Spec}\ k[x_1,x_2,\cdots]$ which is an infinite dimensional affine space.
+    Then glue $X_1$ and $X_2$ along the space omitting $(x_1,x_2,\cdots)$, and call it $X$. Now $X_1\times_{\mathrm{Spec}\ k} X_2$ is affine and quasi-compact. But
+    its inverse image is the infinite affine space minus origin, so $X\to X\times _{\mathrm{Spec\ }k} X$ is not quasi-compact. 
+    \item (Puiseux series: non-dicrete valuation ring) We define $R=\cup_{n>0}k[[x^{1/n}]]$, it is a valuation ring, but the valuation group is $\mathbb{Q} $. It is a rank 1 valuation ring, where the rank is defined to be
+    the rank of $G\otimes_{\mathbb{Z} }\mathbb{Q} $.
+    \item We can construct valuation of higher rank. Let $G$ be a totally ordered group, and take all formal power series of the form $\sum_{n\in G, n\geqslant 0}a_n x^n$ such that 
+    the set $n\in G$ with $a_n\neq 0$ is well-ordered. Then it becomes a valuation ring with valuation group $G$.
+    \item In general topology, a space $X$ is compact $\Leftrightarrow$ $X\times Z\to Z$ is closed for all $Z$. We also have a relative version, $X\to Y$ is proper if $X\times Z\to Y \times Z$ is closed for all $Z$.
+    For example, $\mathbb{R} \to \mathrm{point}$ is closed but $\mathbb{R} \times \mathbb{R} \to \mathrm{point}\times \mathbb{R} $ is not closed since the projection of $xy=1$ to $\mathbb{R} $ is not closed.
+    $X\to Y$ is proper $\Leftrightarrow $ fibers are compact and $X\to Y$ is closed. If $Y$ is locally compact and Hausdorff, then $X\to Y$ is proper $\Leftrightarrow $ inverse image of compact set is compact. 
+    
+\end{enumerate}
+
+
+
+
+\subsection{Solution to exercises}
+\begin{problem}
+    Suppose $f: X\to Y$ is a finite morphism, then it is of finite type. Choose an affine open cover $\{V_i=\mathrm{Spec\ }A_i\}$ of $Y$, $U_i=f^{-1}(V_i)$ is still affine
+    equaling to $\mathrm{Spec\ }B_i$ and $B_i$ is a finite $A_i$-module. Since $X\times_{V_i}X=U_i\times_{V_i}U_i$, these $U_i\times_{V_i}U_i$ forms an affine open cover of $X\times_Y X$. Also, $\varDelta^{-1}(U_i\times_{V_i}U_i)=U_i $,
+    and there is a closed immersion from $U_i$ to $U_i\times_{V_i}U_i$ since it is affine. But $\{U_i\}$ forms an affine open cover of $X$, so $\varDelta$ is a closed immersion
+    and $f$ is separated. Next, we show that being finite type is stable under base change. For any map of schemes $g:Z\to Y$ and any affine open cover $\{V_i\}$ of 
+    $Y$ as above, the $g^{-1}(V_i)$ is covered by affine open sets $W_{ij}=\mathrm{Spec\ }C_{ij}$. Let $p_1:Z\times_Y X\to Z$, so $p_1^{-1}(W_{ij})=W_{ij}\times_{V_i}U_i=\mathrm{Spec\ }C_{ij}\otimes_{A_i} B_i$ is 
+    affine, and it is a finite $C_{ij}$-module. Thus, $p_1$ is still finite, and closed, so $f$ is universally closed, and is proper.
+\end{problem}
+
+\begin{problem}
+    Since $f$ and $g$ are morphisms over $S$, we get a unique morphism $h: X\to Y\times_{S} Y$. But $f$ and $g$ agree on $U$, so $h(U)\subseteq \Delta (Y)$, and $\Delta(Y)$ is 
+    closed because $Y$ is separated, so $h(X)\subseteq \Delta(Y)$. Thus, $f=g$ topologically on $X$. For the structure sheaf, we check locally, consider 
+    $\mathrm{Spec\ }A\to \mathrm{Spec\ }B$, where $f$ and $g$ agree on a dense open subset $U$, then for any two elements of $B$, let their image in $A$ be $a,b$. 
+    Now $a$ and $b$ are the same on $U$, so $V(a-b)$ contains $U$, and is $X$. There exists $n$ such that $(a-b)^{n}=0$, since $A$ is reduced, $a=b$, so $f=g$.
+
+
+    If $X$ is not reduced, let $X=Y=\mathrm{Spec\ }k[x,y]/(x^{2},xy)$, $f=id$ and $g$ maps $x$ to 0, 
+    then $f$ and $g$ agree on $D(y)$. 
+
+    If $Y$ is not separated, let $X=\mathbb{A} _{k}^{1}$, $Y$ be the line with two origin, $f$ and $g$ be the two different inclusions. 
+\end{problem}
+
+\begin{problem}
+    Note that $U\times_S V$ is an affine open subset of $X\times_S X$, and $\varDelta ^{-1}(U\times_S V)=U\cap V$ by the definition of $\varDelta$.
+    Since $X$ is separated over $S$, $\varDelta$ is a closed immersion, so $U\cap V$ is isomorphic to a closed subscheme of $U\times_S V$, which is affine.
+
+    Let $X$ be the affine plane with two origin, then the intersection of two affine planes are $\mathbb{A} ^{2}$ without origin, which is not affine. 
+\end{problem}
+
+\begin{problem}
+    Since $f: X\to Y$ is a morphism over $S$, we get the graph morphism $\Gamma_{f}: X\to X\times _{S}Y$ by property of fiber product. $p_{X}\circ \Gamma_{f}=\mathrm{id}$ means that 
+    $X$ is homeomorphic to the image $\Gamma_{f}(X)$, to show that $\Gamma_{f}$ is a closed immersion, we consider the following diagram. 
+    \[
+        \begin{tikzcd}
+            X \arrow[r, "\Gamma_{f}"] \arrow[d] & X\times_{S}Y \arrow[d] \\
+            Y \arrow[r]                         & Y\times_{S}Y          
+        \end{tikzcd}
+    \]
+    It is a fiber product because $X\simeq X\times_{Y}Y\times_{S}Y\times_{Y\times_{S}Y}Y$. Also, $Y\to Y\times_{S}Y$ is a closed immersion since 
+    $Y$ is separated over $S$, and closed immersion is stable under base change. 
+
+    Suppose $f(Z)$ is equipped with the scheme-theoretic image structure. Since $Y$ is of finite type and separated over $S$, the closed subscheme $f(Z)$ is also 
+    of finite type and separated over $S$. Then we prove that being surjective is stable under base change, for any scheme $T$ over $S$ and any point $x\in f(Z)\times _S T$, we have point $x^{'}\in f(Z)$ 
+    such that $k(x^{'})\subseteq k(x)$. Since $Z\to f(Z)$ is surjective, there exists $x^{''}\in Z$ with $k(x^{'})\subseteq k(x^{''})$, now choose 
+    a field $k$ containing $k(x)$ and $k(x^{''})$, the there exists a morphism $\mathrm{Spec\ }k\to T\times _{S}Z$ by property of fiber product, 
+    whose image is in the inverse image of $x$, so $T\times _{S}Z\to T\times _{S}f(Z)$ is also surjective. We have $Z\to S$ closed, so $T\times _{S}Z\to T$ is closed, 
+    but for any closed set in $f(Z)\times _{S}T$, its image in $T$ is the same as the image of its inverse image in $T\times_{S}Z$ by $ T\times _{S}Z\to T$, which is closed. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Consider the valuative criterion of separatedness, and let $R$ dominate the local ring of two different points, but it will give two 
+        different morphisms $\mathrm{Spec\ }R\to X$, contradicting the separatedness. 
+        \item Since $X$ is proper, there exists a morphism $\mathrm{Spec\ }R\to X$, $R$ has a unique center.
+        \item To be solved.
+        \item Let $a\in \Gamma(X,\mathcal{O} _X)$, with $a\notin k$, then $k[a^{-1}]_{(a^{-1})}$ is a local ring with $a^{-1}$ in the maximal ideal, 
+        then there exists a valuation ring $R$ that dominates it, with $a^{-1}\in \mathfrak{m}_{R}$. We have a unique morphism $\Gamma(X,\mathcal{O} _X)\to R$
+        with $a$ mapped into $R$, but now $a^{-1}$ cannot be in $\mathfrak{m}_{R}$, a contradiction. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Since $X$ and $Y$ are affine variety over $k$, we can let $X=\mathrm{Spec\ }A$ and $Y=\mathrm{Spec\ }B$ with $A,B$ integral. Let $K$ be the fraction 
+    field of $A$, and consider the commutative diagram given by valuative criterion of properness.
+    \[
+    \begin{tikzcd}
+        K                 & A \arrow[l, hook] \arrow[ld, dashed] \\
+        R \arrow[u, hook] & B \arrow[l, hook] \arrow[u]         
+    \end{tikzcd}\]
+
+    Here $R$ is any valuation containing the image of $B$ in $A$, then the unique morphism $A\to R$ is injective, so $A\subseteq R$. Now $A$ is 
+    contained in the intersection of all valuation rings containing the image of $B$ in $A$, which is the integral closure of the image, so 
+    $A$ is also integral over $B$, and $X\to Y$ is finite. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item To be solved.
+        \item If $X=\mathrm{Spec\ }A$, let $B$ be the subring of $A$ fixed by the action of $\sigma$, then $\mathrm{Spec\ }B\times_{\mathbb{R} }\mathbb{C} =X$. 
+        So $X_0$ is affine. 
+        \item Suppose we have a morphism $f: X\to Y$ commuting with involution. Consider the projection $p_{X_{0}}: X\to X_{0}$ and $p_{Y_{0}}: Y\to Y_{0}$, for any point 
+        of $X_0$, choose an affine neighbourhood $U=\mathrm{Spec\ }A$ of it such that $U\times _{\mathbb{R} }\mathbb{C} $ lies in an affine set $V\times _{\mathbb{R} }\mathbb{C} $ with 
+        $V=\mathrm{Spec\ }B$. Since $B$ is fixed by the corresponding map of rings of $f$, so it is mapped to $B$, and thus we have a morphism $U\to V$, by gluing them 
+        together, we get a morphism $X_{0}\to Y_{0}$. 
+        \item If $X\simeq \mathbb{A} _{\mathbb{C} }^{1}$, $X_0\simeq \mathrm{Spec\ }\mathbb{C} ^{\sigma}=\mathbb{A} _{\mathbb{R} }^{1}$.
+        \item 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Suppose $X\to Y$ and $Z\to W$ have property $\mathcal{P} $, then $X\times W=X\times _Y\times Y\times W\to Y\times W$ also has property $\mathcal{P} $ since 
+        $\mathcal{P} $ is stable under base change. Similarly, $X\times Z\to X\times W$ has $\mathcal{P} $, then the product $X\times Z\to Y\times W$ has $\mathcal{P} $ because 
+        composition preserves $\mathcal{P} $.
+        \item Consider the diagram
+        \[
+        \begin{tikzcd}
+            X \arrow[rd, dashed] \arrow[rrd, bend left] \arrow[rdd, bend right] &                                  &             &                                  & Y \arrow[ld] \arrow[lld, equal, bend right] \arrow[ldd, equal, bend left] &                       &                        \\
+                                                                                & X\times_{Z}Y \arrow[d] \arrow[r] & Y \arrow[d] & Y\times_{Z}Y \arrow[l] \arrow[d] &                                                                                     & X \arrow[r] \arrow[d] & X\times_{Z}Y \arrow[d] \\
+                                                                                & X \arrow[r]                      & Z           & Y \arrow[l]                      &                                                                                     & Y \arrow[r]           & Y\times_{Z}Y          
+        \end{tikzcd}\]
+        Since $X\to Z$ has $\mathcal{P} $, $X\times_Z Y\to Y$ also has $\mathcal{P} $. In the right diagram, we have $X\times_{Y} Y\times _{Z}\times Y\simeq X\times_{Z}Y$, and this morphism is the 
+        same as that in the left diagram by property of fiber product. Since $Y\to Y\times_{Z}Y$ is a closed immersion, it has $\mathcal{P} $, so does $X\to X\times_{Z}Y$. 
+        But the morphism $X\to Z$ factors as $X\to X\times_{Z}Y\to Y$, so it has $\mathcal{P} $.
+        \item We have $X_{red}\to X\to Y$ has $\mathcal{P} $ because $X_{red}\to X$ is a closed immersion, and $X_red\to Y$ can factor into $X_{red}\to Y_{red}\to Y$ 
+        by universal property of reduced schemes, but $Y_{red}\to Y$ is a closed immersion, and separated. Thus, $X_{red}\to Y_{red}$ has $\mathcal{P} $. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    Suppose $X\to Y$ and $Y\to Z$ are both projective, and consider the diagram.
+    \[\begin{tikzcd}
+        &                               & Z                                              &  &                                 \\
+        & Y \arrow[ru] \arrow[r]        & \mathbb{P} _{Z}^{m} \arrow[u]                            &  &                                 \\
+        X \arrow[r] \arrow[ru] & \mathbb{P} _{Y}^{n} \arrow[r] \arrow[u] & \mathbb{P} ^{n}\times \mathbb{P} ^{m}\times Z \arrow[rr] \arrow[u] &  & \mathbb{P} ^{mn+m+n}\times Z \arrow[lluu]
+        \end{tikzcd}
+    \]
+    Then $X\to \mathbb{P} _{Y}^{n}$ and $Y\to \mathbb{P} _{Z}^{m}$ are both closed immersions, so $\mathbb{P} _{Y}^{n}\to \mathbb{P} ^{n}\times \mathbb{P} ^{m}\times Z$ is also a 
+    closed immersion because closed immersions are stable under base change. Now we just need to prove that the morphism $\mathbb{P} ^{n}\times \mathbb{P} ^{m}\to \mathbb{P} ^{mn+m+n}$ is a closed immersion.
+
+    To construct the Segre embedding, we do this locally. Let $\mathbb{P} ^{n}=\mathrm{Proj\ }\mathbb{Z} [x_0,\ldots, x_n]$, $\mathbb{P} ^{m}=\mathrm{Proj\ }\mathbb{Z} [y_0,\ldots, y_m]$. 
+    Then $U_i=\mathrm{Spec\ }\mathbb{Z} [x_0/x_i,\ldots, x_n/x_i]$  
+    forms an affine open covering of $\mathbb{P} ^{n}$, similarly, we have covering $V_j$ for $\mathbb{P} ^{m}$. Also, the $U_i\times V_j=\mathrm{Spec\ }\mathbb{Z} [x_0/x_i,\ldots, x_n/x_i,y_0/y_j,\ldots, y_m/y_j]$ forms an affine open 
+    cover of $\mathbb{P} ^{n}\times \mathbb{P} ^{m}$. For convenience, we consider $U_1\times V_1\to \mathbb{P} ^{m}\to \mathbb{P} ^{mn+m+n}$, we mapp it to the affine open set 
+    $\mathrm{Spec\ }\mathbb{Z} [1,z_{10}/z_{00},\ldots, z_{mn}/z_{00}]$, and note that there is an isomorphism of rings, $\mathbb{Z} [1,z_{10}/z_{00},\ldots, z_{mn}/z_{00}]/I \simeq \mathbb{Z} [1,\ldots, x_n/x_0,y_0/y_j,\ldots, y_m/y_0]$, where 
+    $I=(z_{ij}z_{mn}-z_{in}z_{mj})$, so this indeed give a closed immersion of schemes since it is surjective. Now we can glue the morphisms toghther, and we need to show that 
+    the morphism is injective, but for any two points, we can find $U_i\times V_j$ containing both of them, so it is injective.  
+
+    Take $n=0$, so closed immersion is projective. Suppose $X\to Y$ is projective, and $Z$ is another scheme, then we have the following diagram. 
+    \[
+        \begin{tikzcd}
+            X\times_{Y} Z \arrow[d] \arrow[rr, bend left] \arrow[r, dashed] & \mathbb{P} ^{n}\times Y \times_{Y}Z  \arrow[d] \arrow[r] & Z \arrow[d] \\
+            X \arrow[r]                                                     & \mathbb{P} ^{n}\times Y \arrow[r]                        & Y          
+            \end{tikzcd}  
+    \]
+    So being projective is stable under base change. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Since $X$ is proper over noetherian scheme $S$, it is also noetherian. $X$ can be written as finite union of irreducible components, so we reduce to 
+        the case $X=X_1\cup X_2$, where $X_i$ is an irreducible component. Let $Y_i$ be the scheme theoretic image of $X_i\backslash X_j\to X \ (i\neq j)$, and there exists scheme $Y_i^{'}$ and morphism $g_i: Y_i^{'}\to Y_i$, with dense open set $U_i$. 
+        Consider $g: X^{'}=Y_1^{'}\sqcup Y_2^{'}\to Y_1\sqcup Y_2\to X$, which is projective over $S$, and the open set $U=(U_1\cup U_2)\backslash X_1\cap X_2$ is dense in $X$, with $g^{-1}(U)$ isomrophic to $U$. 
+        \item First cover $S$ by finitely many affine open sets $U_i=\mathrm{Spec\ }A_i$, and cover $f^{-1}(U_i)$ by finitely many affine open sets $V_j=\mathrm{Spec\ }B_j$, where $f:X\to S$. 
+        Now $B\simeq A[x_1,\ldots, x_n]/I$ for some ideal $I$, then $\mathrm{Spec\ }B\hookrightarrow \mathbb{A} _A^{n}\hookrightarrow \mathbb{P} _{A}^{n}$.  
+    \end{enumerate}  
+\end{problem}
+
+\section{Sheaves of Modules}
+\subsection{Remarks on contexts}
+\begin{enumerate}[(1)]
+    \item Some examples of quasi-coherent sheaves.
+    \begin{itemize}
+        \item $\widetilde{\mathbb{Z} /12\mathbb{Z} }$ over $\mathrm{Spec\ }\mathbb{Z} $ has stalk $\mathbb{Z} /4\mathbb{Z}$ at $(2)$,
+        $\mathbb{Z}/3\mathbb{Z} $ at $(3)$, and $0$ at all other points. 
+        \item Let $R=\mathbb{Z} [\sqrt{-5}]$, then $I=(2,1+\sqrt{-5})$ is not a principal ideal, but it is locally free. $\mathrm{Spec\ }R$ is 
+        covered by $D(2)$ and $D(3)$, and in $D(2)$, $(2,1+\sqrt{-5})=(2)$, in $D(3)$, $(2,1+\sqrt{-5})=(1+\sqrt{-5})$. 
+    \end{itemize}
+    \item Invertible sheaf $\widetilde{M}$ over $\mathbb{A}_{k}^{1}$ is trivial because $k[x]$ is a PID, and $M$ is a finitely generated $k[x]$-module, so $M=k[x]$. Here is a direct proof 
+    that all invertible sheaves on $\mathbb{P} ^{1}_{k}$ are $\mathcal{O} (n)$. Let $y=x^{-1}$ and consider the diagram 
+    \[
+        \begin{tikzcd}
+            {k[x]} \arrow[r] & {k[x,y]}                              &                  \\
+                             & {k[x,y]} \arrow[u, "1\mapsto x^{n}"'] & {k[y]} \arrow[l]
+        \end{tikzcd}    
+    \]
+    We just need to find isomorphisms $k[x,y]\to k[x,y]$ of $k[x,y]$-modules to glue the two trivial module together, which are multiplication by $ax^{n}$ with $a\in k^{\times}$, 
+    and the module we get are called $\mathcal{O} (n)$. The global section of it is given by polynomial $p(x)\in k[x], q(y)\in k[y]$, satisfying 
+    $y^{n}p(x)=q(y)$, so they are polynomials of degree less than or equal to $n$. This also shows that each $\mathcal{O} (n)$ is different for $n\geqslant 0$, as for $n<0$, we can 
+    take dual or use tensor product to show that they are different. Also, note that the global sections are of finite dimensional. 
+
+    We have exact sequence $0\to \mathcal{O} (-1)\to \mathcal{O} (0)\oplus \mathcal{O} (0)\to \mathcal{O} (1)\to 0$, by taking tensor product with $\mathcal{O} (-1)$ we get 
+    $0\to \mathcal{O} (-2)\to \mathcal{O} (-1)\oplus \mathcal{O} (-1)\to \mathcal{O} (0)\to 0$. This is non-split, so $\mathcal{O} (0)$ is free but not projective. 
+    Take the global sections of the sequence, it is not exact, different form the affine case. 
+    \item We can not define coherent modules just be finitely generated modules, because they do not form an abelian category (the kernel may not be finitely generated). 
+    An $R$-module $M$ is coherent if (1) $M$ is finitely generated, (2) If $R^{n}\to M$ is an $R$-module homomorphism, the kernel is finitely generated. Here are some examples. 
+    \begin{itemize}
+        \item $k[x_1, x_2, \ldots]$ is coherent (as ring), but not noetherian. 
+        \item $R=k[x_1, x_2, \ldots]/(x_1x_2, x_1x_3, \ldots)$ is not coherent. Consider $R\to R$ with $1\mapsto x_1$, the kernel is $(x_2, x_3, \ldots)$, which is not finitely generated. 
+        So $R$ is a finitely presented module but not coherent. 
+    \end{itemize}
+    \item Definition of coherent sheaves. Let $(X,\mathcal{O} _{X})$ be a ringed space, then $\mathcal{F} $ is coherent if 
+    \begin{itemize}
+        \item $\mathcal{F} $ is of finite type: $X$ can be covered by $U_i$ such that $\mathcal{O} _{X}^{n_i}\vert_{U_i}\to \mathcal{F} \vert_{U_i}\to 0$. 
+        \item For any open set $U$, $\mathcal{O} _{X}^{n}\vert_{U}\to \mathcal{F} \vert_{U}$ is of finite type. 
+    \end{itemize}
+    If $\mathcal{O} _{X}$ is coherent, then $\mathcal{F} $ is coherent if and only if $\mathcal{O} _{X}^{m}\to \mathcal{O} _{X}^{m}\to \mathcal{F} \to 0$ for some finite $m, n$.
+    $\mathcal{F} $ is quasi-coherent if $\mathcal{O} _{X}^{m}\to \mathcal{O} _{X}^{m}\to \mathcal{F} \to 0$ for possibly infinite $m, n$.
+    \item Let $f: X\to Y$ be a morphism of schemes, if $\mathcal{F} $ is a coherent sheaf on $X$, then $f_{*}(\mathcal{F} )$ is usually not coherent. 
+    For example, $f: \mathbb{A} ^{1}_{k}\to \mathrm{Spce\ }k$, $f_{*}(\widetilde{k[x]})=\widetilde{k[x]}$, which is not finitely generated as $k$-module. 
+    But if $f$ is proper or finite, it will be true. 
+    \item In general, it is hard to classify locally free sheaves on $X$ if $\dim X>1$ and $\mathrm{rank}>1$. But any vector bundle on $\mathbb{P} ^{1}_{k}$ is 
+    direct sum of line bundles (false for $\mathbb{P} ^{r}$ with $r>1$, e.g., the tangent bundle). Here is a direct proof.
+
+    Any vector bundle on $\mathbb{P} ^{1}_{k}$ is given by gluing two vector bundles on $\mathbb{A} _{k}^{1}$, and vector bundles on $\mathbb{A} _{k}^{1}$ are 
+    just locally free modules over $k[x]$, but $k[x]$ is a PID, so only locally free modules are $k[x]^{n}$. Similar to what we have done in the 
+    invertible case, we glue $k[x,x^{-1}]^{n}\to k[x,x^{-1}]^{n}$ by elements of $\mathrm{GL}_{n}(k[x, x^{-1}])$, and there are automorphisms $\mathrm{GL}_{n}(k[x])$ and $\mathrm{GL}_{n}(k[x^{-1}])$. 
+    So we get the space $\mathrm{GL}_{n}(k[x])\backslash \mathrm{GL}_{n}(k[x, x^{-1}])/ \mathrm{GL}_{n}(k[x^{-1}])$ corresponding to the space of vector bundles.
+    Then we just need to show every matrix in it is equivalent to a diagonal matrix. 
+    
+    So any locally free sheaf $\mathcal{L} $ on $\mathbb{P} ^{1}_{k}$ is of form $\mathcal{O} (n_1)\oplus \cdots \oplus\mathcal{O} (n_m)$. Then numbers $n_i$ are 
+    unique up to order, because dimension of $\Gamma(\mathcal{L} (n))$ is determined by these $n_i$.
+
+    \item Given graded module $M$ over $k[x_0,\ldots, x_n]$, $\Gamma_{*}(\widetilde{M})$ need not be $M$, e.g., let $M$ be a finite dimensional $k$-vector space. 
+\end{enumerate}
+
+
+\subsection{Solution to exercises}
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item By definition, we have this: $(\mathcal{E} ^{\vee})^{\vee}(U)=\mathcal{H} om_{\mathcal{O} _X}(\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E} ,\mathcal{O} _X),\mathcal{O} _X)(U)=\mathrm{Hom}_{\mathcal{O} _X}(\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E} ,\mathcal{O} _X)\vert_{U},\mathcal{O} _X \vert_U)$.
+        \begin{comment}
+            \begin{align*}
+            (\mathcal{E} ^{\vee})^{\vee}(U)&=\mathcal{H} om_{\mathcal{O} _X}(\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E} ,\mathcal{O} _X),\mathcal{O} _X)(U)\\
+            &=\mathrm{Hom}_{\mathcal{O} _X}(\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E} ,\mathcal{O} _X)\vert_{U},\mathcal{O} _X \vert_U)\\
+        \end{align*}
+        \end{comment}    
+        We define a homomorphism of $\mathcal{O} _{X}(U)$-module: $\mathcal{E}(U)\to (\mathcal{E} ^{\vee})^{\vee}(U)$ like this: for every element $t\in \mathcal{E}(U)$, and 
+        any $f\in \mathrm{Hom}_{\mathcal{O}_X \vert_{U}}(\mathcal{E}\vert_U ,\mathcal{O} _X\vert_U)$, we map $f$ to $f\vert_{V}(t\vert_{V})\in \mathcal{O} _X(V)$ for any $V\subseteq U$. 
+        But $\mathcal{E} $ is locally free, locally it is an isomorphism, and since it is a morphism of sheaf, it is an isomorphism. 
+        \item As a presheaf, we have such an equation: $ (\mathcal{E} ^{\vee}\otimes _{\mathcal{O} _X} \mathcal{F}) (U)=\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E},\mathcal{O} _X)(U)\otimes_{\mathcal{O} _X(U)}\mathcal{F} (U) \simeq \mathrm{Hom}_{\mathcal{O} _X\vert_{U}}(\mathcal{E}\vert_{U} ,\mathcal{O} _X\vert_{U})\otimes_{\mathcal{O} _X(U)}\mathcal{F} (U)$, 
+        \begin{comment}
+            \begin{align*}
+            (\mathcal{E} ^{\vee}\otimes _{\mathcal{O} _X} \mathcal{F}) (U)&=\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E},\mathcal{O} _X)(U)\otimes_{\mathcal{O} _X(U)}\mathcal{F} (U)\\
+            &\simeq \mathrm{Hom}_{\mathcal{O} _X\vert_{U}}(\mathcal{E}\vert_{U} ,\mathcal{O} _X\vert_{U})\otimes_{\mathcal{O} _X(U)}\mathcal{F} (U), 
+        \end{align*}
+        \end{comment}
+        
+        and also note that $\mathcal{H} om_{\mathcal{O} _X}(\mathcal{E} ,\mathcal{F} )(U)=\mathrm{Hom}_{\mathcal{O} _X\vert_{U}}(\mathcal{E}\vert_{U} ,\mathcal{F} _X\vert_{U})$. 
+        So we define the morphism 
+        $\mathrm{Hom}_{\mathcal{O} _X\vert_{U}}(\mathcal{E}\vert_{U} ,\mathcal{O} _X\vert_{U})\otimes_{\mathcal{O} _X(U)}\mathcal{F} (U) \to \mathrm{Hom}_{\mathcal{O} _X\vert_{U}}(\mathcal{E}\vert_{U} ,\mathcal{F} _X\vert_{U})$
+        by $f\otimes a\mapsto \{a\vert_{V}f\vert_{V}\}_{V\subseteq U}$. 
+        The morphism of presheaf induces a morphism of sheaf. Again, it is an isomorphism of sheaf because $\mathcal{E} $ is locally free. 
+        \item We have an isomorphism of $\mathcal{O} _X(U)$-modules: 
+        \begin{align*}
+            \phi_U: &\mathrm{Hom}_{\mathcal{O} _X(U)}(\mathcal{E}(U)\otimes_{\mathcal{O} _X(U)} \mathcal{F}(U)  ,\mathcal{G}(U) )\\
+            &\simeq \mathrm{Hom}_{\mathcal{O} _X(U)}(\mathcal{F}(U)  ,\mathrm{Hom}_{\mathcal{O} _X(U)}(\mathcal{E}(U), \mathcal{G}(U) )).
+        \end{align*}
+        By universal property of sheaves, $\mathrm{Hom}_{\mathcal{O} _X}(\mathcal{E}\otimes \mathcal{F}  ,\mathcal{G} )\simeq \mathrm{Hom}_{\mathcal{O} _X}^{\mathrm{Pre}}(\mathcal{E}\otimes \mathcal{F}  ,\mathcal{G} )$, 
+        and we get a morphism $\mathrm{Hom}_{\mathcal{O} _X}^{\mathrm{Pre}}(\mathcal{E}\otimes \mathcal{F}  ,\mathcal{G} )\to \mathrm{Hom}_{\mathcal{O} _X}(\mathcal{F},\mathcal{E}^{\vee}\otimes _{\mathcal{O} _X}\mathcal{G} )$ 
+        by $\{f\vert_V\}\mapsto \{\phi_V(f\vert_V)\}$. Again, it is an isomorphism. 
+        \item Since we have morphism $f^{*}f_{*}(\mathcal{F} )\to \mathcal{F}$, by tensoring with $f^{*}\mathcal{E}$, we have $f^{*}(f_{*}(\mathcal{F} )\otimes_{\mathcal{O} _{Y}}\mathcal{E} )\simeq f^{*}f_{*}(\mathcal{F} )\otimes_{\mathcal{O} _{X}}f^{*}\mathcal{E} \to \mathcal{F} \otimes_{\mathcal{O} _{X}}f^{*}\mathcal{E}$. 
+        Thus, we have a morphism $f_{*}(\mathcal{F} )\otimes_{\mathcal{O} _{Y}}\mathcal{E} \to f_{*}(\mathcal{F} \otimes _{\mathcal{O} _X}f^{*}\mathcal{E} ) $, it is also an isomorphism, because locally it is. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Note that $X=\mathrm{Spce\ }R$ consists of two open sets $X$ and $(0)$. To give an $\mathcal{O} _{X}$-module, we need an $R$-module $M$ and 
+        $\mathrm{Frac}(R)=K$-module $L$ such that the $R$ actions are compatible with restriction of sections, i.e., a bilinear map $M\times K\to L$, which is 
+        equivalent to a homomorphism $M\otimes_{R}K\to L$. 
+        \item The $\mathcal{O} _{X}$-module is quasi-coherent if and only if the above $\mathcal{O} _{X}$-module satisfies $L\simeq M_{(0)}\simeq M\otimes_{R}K$. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    We construct morphisms of both direction. For any $f\in \mathrm{Hom}_{A}(M,\Gamma(X,\mathcal{F} ))$, we map it to $f\vert_{D(g)}: M_{g}\to \Gamma(D(g), \mathcal{F} )$ by 
+    $m/g^{n} \mapsto f(m)/g^{n}$, which is defined because $ \Gamma(D(g), \mathcal{F} )$ is an $A_g$-module. Then we glue them together to get a morphism $f_{V}$ for any open set $V$. 
+    For the converse, let $f\in \mathrm{Hom}_{\mathcal{O} _{X}}(\widetilde{M},\mathcal{F} )$, and we map it to $f\vert_{X}: M\to \Gamma(X,\mathcal{F} )$.
+\end{problem}
+
+\begin{problem}
+    If at every point $x$ there is a neighbourhood $U$ such that there is a sequence of morphisms $\mathcal{O} _{X}^{J}\vert_U \to \mathcal{O} _{X}^{I}\vert_U \to \mathcal{F}\vert_{U}\to 0$, 
+    then $\mathcal{F} $ is the cokernel of morphism of quasi-coherent sheaves, so it is also quasi-coherent. If $\mathcal{F} $ is quasi-coherent, then choose an affine open neighbourhood $U$of $x$, 
+    and let $I$ be index set of the generators of $\Gamma(U, \mathcal{F} )$. We have a morphism $\mathcal{O} _{X}^{I}\vert_U\to \mathcal{F} \vert_U\to0$, and the kernel of this morphism 
+    is also quasi-coherent, thus we have $\mathcal{O} _{X}^{J}\vert_U \to \mathcal{O} _{X}^{I}\vert_U \to \mathcal{F}\vert_{U}\to 0$. 
+
+    If $X$ is noetherian and locally have a sequence of morphisms $\mathcal{O} _{X}^{m}\vert_U \to \mathcal{O} _{X}^{n}\vert_U \to \mathcal{F}\vert_{U}\to 0$ for finite $m,n$, 
+    then $\mathcal{F} $ is quasi-coherent, and $\Gamma(U,\mathcal{F} )$ is a finitely genreated $\Gamma(U,\mathcal{O} _X)$-module, so $\mathcal{F} $ is coherent. 
+    If $\mathcal{F} $ is coherent, and choose an affine open neighbourhood $U$of $x$, then $\Gamma(U, \mathcal{F} )$ is a finitely generated $\Gamma(U,\mathcal{O} _X)$-module. Let 
+    $n$ be the number of generators, then $\mathcal{O} _{X}^{n}\vert_U\to \mathcal{F} \vert_U\to0$. Since $\mathcal{O} _{X}^{n}(U)$ is a direct sum of noetherian modules, any submodule is also noetherian, so the kernel of the morphism is also coherent. We thus have 
+    a sequence of morphisms $\mathcal{O} _{X}^{m}\vert_U \to \mathcal{O} _{X}^{n}\vert_U \to \mathcal{F}\vert_{U}\to 0$.
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Let $X=\mathrm{Spec}k[x]$, $Y=\mathrm{Spec\ }k$, then $f_{*}(\widetilde{k[x]})=\widetilde{k[x]}$, but $k[x]$ is not finitely generated as $k$-module.
+        \item If $f: X\to Y$ is a closed immersion, then it is locally given by mrophism of rings of form $A\to A/I$, which is finite. 
+        \item For any affine open set $U=\mathrm{Spec\ }A$ of $Y$, $f^{-1}(U)=\mathrm{Spec\ }B$, where $B$ is a finitely generated $A$-module. 
+        $f_{*}\mathcal{F} (U)=\mathcal{F} (f^{-1}U)$ is a finitely generated $B$-module since $\mathcal{F} $ is coherent. Then $\mathcal{F} (f^{-1}U)$ is 
+        also a finitely generated $A$-module, so $f_{*}\mathcal{F}$ is coherent. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item $\mathfrak{p}\in \mathrm{Supp\ }m$ is equivalent to $m_{\mathfrak{p}}\neq 0$, which means $\mathfrak{p}\supseteq \mathrm{Ann\ }m$, 
+        so $ \mathrm{Supp\ }m=V(\mathrm{Ann\ }m)$. 
+        \item $\mathfrak{p}\in \mathrm{Supp\ }\mathcal{F} $ if an only if $\mathcal{F} _{\mathfrak{p}}=M_{\mathfrak{p}}\neq 0$. Since $M$ is a finitely 
+        generated $A$-module, let $m_1, \ldots, m_n$ be its generator. Then $M_{\mathfrak{p}}\neq 0$ is equivalent to ${m_i}_{\mathfrak{p}}\neq 0$ for some $i$, which means 
+        $\mathfrak{p}\in \cup_i V(\mathrm{Ann\ }m_i)=V(\cap_i \mathrm{Ann\ }m_i)=V(\mathrm{Ann\ }M)$. So $\mathrm{Supp\ }\mathcal{F} =V(\mathrm{Ann\ }M)$.
+        \item Suppose $\mathcal{F} $ is a coherent sheaf on a noetherian scheme $X$, and choose a finite affine open cover $U_i=\mathrm{Spec\ }A_i$ of it.
+        For each $U_i$, $\mathrm{Supp\ }\mathcal{F}\cap U_i =V(\mathrm{Ann\ }\Gamma(U_i, \mathcal{F} ))$, so it is closed in each $U_i$, but $U_i$ forms 
+        a finite open cover, $\mathrm{Supp\ }\mathcal{F}$ is closed. 
+        \item We have an exact sequence of sheaves: $0\to \mathcal{H} _{Z}^{0}(\mathcal{F} )\to \mathcal{F} \to j_{*}(\mathcal{F} \vert_U)$, where $j: U=X\backslash Z\to X$ is the inclusion. 
+        Since $X=\mathrm{Spec\ }A$ is noetherian, both $\mathcal{F} $ and $j_{*}(\mathcal{F} \vert_U)$ are quasi-coherent, then $\mathcal{H} _{Z}^{0}(\mathcal{F} )$ is also quasi-coherent. 
+        By definition, $\Gamma(X, \mathcal{H} _{Z}^{0}(\mathcal{F} ))=\Gamma_{Z}(X, \mathcal{F} )=\{m\in M: \mathrm{supp\ }m\subseteq Z=V(\mathfrak{a})\}$. Since $Z=V(\mathfrak{a})$, and $\mathrm{Supp\ }m=V(\mathrm{Ann\ }m)$,
+        we need $ V(\mathrm{Ann\ }m)\subseteq V(\mathfrak{a})$, it is equivalent to $\mathrm{rad\ }\mathfrak{a}\subseteq \mathrm{rad\ }\mathrm{Ann\ }m$, since $\mathfrak{a}$ is finitely generated, 
+        it is equivalent to $\mathfrak{a}^{n}m=0$ for some $n$. 
+        \item If $\mathcal{F} $ is quasi-coherent, then $ \mathcal{H} _{Z}^{0}(\mathcal{F} )$ is quasi-coherent by the above exact sequence. 
+        If $\mathcal{F} $ is coherent, then on each affine open set $U=\mathrm{Spec\ }A$, $Z\cap U=V(\mathfrak{a})$ for some $\mathfrak{a}\subseteq A$. We now 
+        have $\mathcal{H} _{Z}^{0}(\mathcal{F} )\vert_{U}\simeq \widetilde{\Gamma_{\mathfrak{a}}(M)}$, since $A$ is noetherian, and $M$ is a finitely generated $A$-module, 
+        $\Gamma_{\mathfrak{a}}(M)$ is also finitely generated as a submodule, so $\mathcal{H} _{Z}^{0}(\mathcal{F} )$ is coherent. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Choose an affine neighbourhood $U=\mathrm{Spec\ }A$ of $X$, and let $M=\mathcal{F} (U)$, $x=\mathfrak{p}$, so $M_{\mathfrak{p}}\simeq A_{\mathfrak{p}}^{r}$.
+        Let $m_1,\ldots, m_r\in M_{\mathfrak{p}}$ be generators of $M_{\mathfrak{p}}$ as a free $A_{\mathfrak{p}}$-module, since $M$ is a finitely generated $A$-module.
+        Let $x_1,\ldots, x_n$ be generators of $M$ as an $A$-module. 
+        Then $x_i=\sum a_{ij} m_j$ with some $a_{ij}\in A_{\mathfrak{p}}$, and there exists $h\in A$ such that $a_{ij}, m_j\in D(h)$. Now $M_h$ is generated by 
+        both $x_i$ and $m_j$ as $A_h$-module. Also, $m_j$ are still linearly independent over $A_h$, so $M_h$ is also a free $A_h$-module. 
+        \item If $\mathcal{F} $ is locally free, then by definition, at every point $x$, $\mathcal{F} _{x}$ is a free $\mathcal{O} _x$-module. 
+        \item Suppose $\mathcal{F} $ is invertible and coherent, and let $\mathcal{G} =\mathcal{H}om_{\mathcal{O} _X}(\mathcal{F} ,\mathcal{O} _X)$. Then $\mathcal{G} $ is coherent, since it is locally free of rank 1. Consider the 
+        morphism of presheaves $\mathcal{F} \otimes_{\mathcal{O} _X}\mathcal{G} \to \mathcal{O} _{X}$, on each open set $U$, $\mathcal{F}(U) \otimes_{\mathcal{O} _X(U)}\mathrm{Hom}_{\mathcal{O} _X\vert_U}(\mathcal{F}\vert_U ,\mathcal{O} _X\vert_U) \to \mathcal{O} _{X}(U)$
+        by $f\otimes s\mapsto s\vert_U(f)$. Since $\mathcal{F} $ is lcoally free, it is an isomorphism of sheaves. 
+
+        For the converse, let $\phi: \mathcal{F} \otimes_{\mathcal{O} _X}\mathcal{G} \simeq \mathcal{O} _{X}$ for some coherent sheaf $\mathcal{G} $. Then for each point 
+        $x$, choose an open neighbourhood $U$ such that there exists $n$ $f_i\in \mathcal{F}(U)$ and $g_i\in \mathcal{G}(U)$, with $\phi_{U}(\sum_{i=1}^{n}f_i\otimes g_i)=1$. 
+        Consider the isomorphism $\mathcal{F} \vert_U\to \mathcal{F} \vert_U\otimes_{\mathcal{O} _U} \mathcal{F} \vert_U\otimes_{\mathcal{O} _U}\mathcal{G}\vert_U \to \mathcal{F} \vert_U$, 
+        where the first map is $f\mapsto \sum_{i}f_i\otimes f\otimes g_i$, and the second map is $f\otimes f^{'}\otimes g\mapsto \phi_U(f^{'}\otimes g)f$. Then the isomorphism factors: 
+        $\mathcal{F} \vert_U\to \mathcal{O} _U^{n} \to \mathcal{F} \vert_U$, where the first map is $f\mapsto \phi_U(f\otimes g_1,\ldots, f\otimes g_n)$, and the second map is 
+        $(a_1,\ldots, a_n)\mapsto \sum_i f_ia_i$. So $\mathcal{F} $ is locally a direct summand of free modules, and $\mathcal{F} _x$ is a free $\mathcal{O}_{X,x}$-module since $\mathcal{O} _{X,x}$ is local. 
+        This is also true for $\mathcal{G} $, so they are both locally free of rank 1. 
+    \end{enumerate}
+\end{problem}
+
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item Consider any point $X$ in the complement $\{x\in X: \varphi(x)<n\}$, choose an affine open neighbourhood $U=\mathrm{Spec\ }A$ of $s$, 
+        Then $\mathcal{F} =\widetilde{M}$, where $M$ is a finitely generated $A$-module with generators $x_1, \ldots, x_m$. Let $x=\mathfrak{p}$, then $\dim _{k(x)}\mathcal{F} _x\otimes_{X,x}k(s)<n$ means 
+        $M_{\mathfrak{p}}/\mathfrak{p}M_{\mathfrak{p}}$ has dimension less than $n$ as an $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$-module. Choose 
+        $m_1, \ldots, m_r\in M_{\mathfrak{p}}\ (r<n)$ such that their image in $M_{\mathfrak{p}}/\mathfrak{p}M_{\mathfrak{p}}$ is a basis of $k(x)$-vector space, then by 
+        Nakayama's lemma, they generate $M_{\mathfrak{p}}$. Then $x_i=\sum a_{ij}m_j$ for some $a_{ij}\in A_{\mathfrak{p}}$, choose $f\in A$ such that 
+        $a_{ij}, m_j\in D(f)$. $M_f$ is generated by $m_i$ or $m_j$, so for any prime $y$ in $D(f)$, $\phi(y)<n$. 
+        \item If $\mathcal{F} $ is locally free, then $\varphi$ is locally constant. So the set $\{x: \varphi(x)\geqslant n\}$ is both open and closed. 
+        Let $n=\varphi(x)$ for any $x\in X$, the set will be whole of $X$ since $X$ is connected. Similarly, $\{x: \varphi(x)\geqslant n+1\}$ is also both 
+        open and closed, it has to be empty, so $\varphi$ is a constant function. 
+        \item For each point $x$, and an affine neighbourhood $U=\mathrm{Spec\ }A$ of $x$, similar to $(1)$, we have $m_1,\ldots, m_n$ such that the image of 
+        them in $M_{\mathfrak{p}}/\mathfrak{p}M_{\mathfrak{p}}$ form a basis of $k(x)$-vector space. Then for any $\mathfrak{q}\in D(f)$, the image of $m_i$
+        in $M_{\mathfrak{q}}/\mathfrak{q}M_{\mathfrak{q}}$ is a basis since the dimension is also $n$. If there exists $a_i\in A_f$ such that $\sum_{i=1}^{n}a_i m_i=0$, 
+        then $a_i\in A_{\mathfrak{q}}$ for any $\mathfrak{q}\in D(f)$, but $A_f$ is reduced, so $a_i\in \cap A_{\mathfrak{q}}=\{0\}$. Thus, $M_f$ is a 
+        free $A_f$-module. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item The only if part comes from definition, and for the if part, let $V=\mathrm{Spec\ }A\subseteq Y$ be any affine open set. Since 
+        $f$ is affine, there is an affine open cover $V_i=\mathrm{Spec\ }B_i$ of $Y$ such that $f^{-1}(V_i)$ is affine. Then we choose open sets $D(f_{ij})\subseteq V_i\cap V$ principal both in $V$ and $V_i$ such that 
+        $f^{-1}(D(f_{ij}))$ is still affine. Now $f_{ij}$ generates the unit ideal, and $(f^{-1}V)_{f_{ij}}$ is affine, so $f^{-1}V$ is affine. 
+        \item For any affine open set $V=\mathrm{Spec\ }A$ in $Y$, its inverse image $f^{-1}V$ is affine, which is quasi-compact. Let $f^{-1}V=\mathrm{Spec\ }B$, 
+        Then $\Delta^{-1}(\mathrm{Spec\ }B\otimes_{A}B)\subseteq \mathrm{Spec\ B}$, which is a closed immersion locally, so $f$ is separated. Finite morphism is affine by definition. 
+        \item We need to glue the schemes $\mathrm{Spec\ } \mathcal{A} (V)$ for each affine open set $V\subseteq Y$. For two affine open sets $U$ and $V$ with 
+        $U\cap V\neq \emptyset$, choose an affine open cover $U_{i}$ of $U\cap V$, then $f^{-1}(U_i)\simeq \mathrm{Spec\ }\mathcal{A} (U_i)$, and 
+        $f^{-1}(U_i)\hookrightarrow f^{-1}(U)$ is given by $\mathrm{Spec\ } \mathcal{A} (U_i)\to \mathrm{Spec\ }\mathcal{A} (U)$. This map is injective since if $U_i$ is principal in $U$, the 
+        morphism of rings is localization. 
+        \item By definition, $f$ is affine. For each open affine set $V\subseteq Y$, $f_{*}\mathcal{O} _{X}(V)=\mathcal{O} _{X}(f^{-1}V)=\mathcal{A} (V)$, which gives a 
+        morphism of sheaves, since it is compatible on affine open subsets, so $\mathcal{A}\simeq f_{*}\mathcal{O} _{X}$. Since $f$ is affine, $f_{*}\mathcal{O} _{X}$ is 
+        quasi-coherent $\mathcal{O} _{Y}$-module, and for each affine open set $V$, $\mathcal{O} _{X}(f^{-1}V)=\mathcal{A} (V)$, so $f^{-1}(V)\simeq \mathcal{A} (V)$. Thus, 
+        $X\simeq \mathbf{Spec}\ \mathcal{A}  $. 
+        \item For a quasi-coherent $\mathcal{A} $-module $\mathcal{M} $, and any affine open set $V\subseteq Y$, $\mathcal{M} (V)$ is an $\mathcal{A} (V)$-module. 
+        Define a sheaf $\widetilde{\mathcal{M} }$ on $X$ by $\widetilde{\mathcal{M}}(f^{-1}V)=\mathcal{M} (V)$, we can glue them together to get the sheaf $\widetilde{\mathcal{M} }$, and 
+        this is indeed an $\mathcal{O} _X$-module. 
+    \end{enumerate}
+\end{problem}
+
+\begin{problem}
+    
+\end{problem}
+
+
+\section{Divisors}
+\subsection{Remarks on contexts}
+\begin{enumerate}[(1)]
+    \item In Proposition 6.11, given a Weil Divisor $D$, and any point $x\in X$, $D$ induces a Weil divisor $D_x$ on local scheme $\mathrm{Spec\ }\mathcal{O} _x$. 
+    The local scheme is homeomorphic to a neighbourhood $T_x$ of $x$. 
+    Let $D=\sum_i n_i\overline{y_i}$, where $y_i$ are points codimension 1, then $D_x=\sum _{\{i:\ y_i\in T_x\}} n_i (\overline{y_i}\cap T_x)$.  
+    \item Let $R=k[[t^{2}, t^{3}]]$, then $\mathrm{Spec\ }R$ consisting of two points $(t^2,t^3), (0)$. Cartier divisors are $K^{*}/R^{*}\simeq \mathbb{Z} \times k$, where $K=k[[t]][t^{-1}]$. 
+    But Weil divisors are isomorphic to $\mathbb{Z} $ since there is only one irreducible closed subset  of codimension 1. Note that 
+    $1+at$ has no zero or pole, but it is not unit of $R$. If $X$ is normal, the morphism from Cartier divisors to Weil divisors is injective.
+
+    Then let $R=k[t^2,t^3]$, then Weil divisors are the same for $k[t]$, so $\mathrm{Cl\ }X=0$. But the Cartier divisor: $(D(t+a^{-1}),1+at), (D(t), 1)$ is not 
+    principal, so $\mathrm{CaCl}$ is not zero. In fact, it is isomorphic to $k$.
+
+    \item To find $\mathrm{Pic\ }X$, we cover $X$ by open sets $U_i$, with $\mathcal{L} $ trivial on each $U_i$, then $\mathcal{L} $ is defined by 
+    $b_{ij}\in \mathcal{O} (U_i\cap U_j)^{*}$ satisfying $b_{ij}b_{jk}b_{ki}=1$, which are called 1-cocycles. Also, pick $a_i\in \mathcal{O} (U_i)^{*}$ 
+    and $b_{ij}=a_ia_j^{-1}$, then $\mathcal{L} $ is trivial, and these $b_{ij}$ are called 1-coboundaries. Thus, the invertible sheaves are 
+    direct limit of \{1-cocycles\}/\{1-coboundaries\} over all coverings, which is the first C\v{e}ch cohomology group. 
+
+    Now let us compute $\mathrm{Pic\ }(\mathbb{P} ^{n})$. $\mathbb{P} ^{n}$ is covered by $U_i\simeq \mathbb{A} ^{n}$ with $\mathcal{O} (U_i)\simeq k[x_0, \ldots, x_n]_{(x_i)}$, and $\mathcal{L} $ on $\mathbb{A} ^{n}$ is trivial. 
+    Choose $b_{ij}\in \mathcal{O} (U_i\cap U_j)^{*}$, so $b_{ij}=c_{ij}(x_i/x_j)^{n_{ij}}$ with $c_{ij}\in k^{*}$ such that $b_{ij}b_{jk}b_{ki}=1$, which 
+    means $(x_i/x_j)^{n_{ij}}(x_j/x_k)^{n_{jk}}(x_k/x_i)^{n_{ki}}c_{ij}c_{jk}c_{ki}=1$. So $n_{ij}=n_{jk}=n_{ki}=n_0$. Let $a_0=1$, $a_j=c_{j0}$, so $c_{ij}=a_ia_j^{-1}$ and 
+    the $c_{ij}$ are 1-coboundaries. So $\mathrm{Pic\ }(\mathbb{P} ^{n})\simeq \mathbb{Z} $.
+
+    \item The morphism from $\mathrm{CaCl}$ to $\mathrm{Cl}$ is sometimes called Chern class. On a complex manifold $X$, we have an exact sequence 
+    $0\to 2\pi i \mathbb{Z} \to \mathcal{O} \stackrel{exp}{\to } \mathcal{O} ^{*}\to 1$, and we get a morphism of cohomology $H^{1}(\mathcal{O} ^{*})\to H^{2}(X, 2\pi i \mathbb{Z} )$ called 
+    Chern class. The first cohomology group is related to $\mathrm{Pic\ }X$, and the second group is related to $H_{n-2}(X, \mathbb{Z} )$, so is 
+    related to Weil divisors. 
+
+    \item Let $X=\mathrm{Spec\ }\mathbb{Z} [\sqrt{-3}]$, since $\mathbb{Z} [\sqrt{-3}]\subseteq \mathbb{Z} [(\sqrt{-3}+1)/2]$ and the latter is a Dedekind domain, we have 
+    morphism $\mathrm{Spec\ }\mathbb{Z} [(\sqrt{-3}+1)/2]\to \mathrm{Spec\ }\mathbb{Z} [\sqrt{-3}]$. $\mathrm{Cl\ }X$ is not 0 because the prime ideal 
+    $(2, 1+\sqrt{-3})$ is not principal. But $(2, 1+\sqrt{-3})$ is not a Cartier Divisor because it is not invertible, since $(2, 1+\sqrt{-3})^{2}=2(2, 1+\sqrt{-3})$. 
+    So $\mathrm{CaCl\ }X=0$. 
+
+\end{enumerate}
+
+\subsection{Solution to exercises}
+
+
+\section{Projective Morphisms}
+\subsection{Remarks on contexts}
+\begin{enumerate}
+    \item In Proposition 7.3, if we just have the condition elements of $V$ separate points is not enough, it has to be injective on tangent spaces. 
+    For example, $\mathbb{P} ^{1}\to \mathbb{P} ^{2}$ by $(x:y)\mapsto (x^3,x^2y,y^3)$. 
+    \item In Remark 7.8.2. The linear system $\mathfrak{d}$ separates tangent vectors is the same as $V$ separates tangent vectors. $V$ separating tangent 
+    vectors means that for each closed point $p$, the set $\{s\in V: s_p\in \mathfrak{m}_p\mathcal{L} _{p}\}$ spans the vector space $\mathfrak{m}_p\mathcal{L} _{p}/\mathfrak{m}^{2}_p\mathcal{L} _{p}$. 
+    Since the set of $s$ above corresponds to $D\in \mathfrak{d}$ such that $p\in \mathrm{Supp\ }D$, and let $D$ locally be $(f)$ and $f$ is the image of $s$ by the isomorphism $\mathcal{L}\vert_U \simeq \mathcal{O} _U$ locally. 
+    So $\mathfrak{m}_{p,D}\simeq \mathfrak{m}_{p}/(f)$. 
+    If $\mathfrak{d}$ separates tangent vectors, then for 
+    each element $f\in \mathfrak{m}_p/\mathfrak{m}^{2}_p$, choose the morphism $g\in (\mathfrak{m}_p/\mathfrak{m}^{2}_p)^{*}$ such that $g(f)\neq 0$ and $g$ is zero on any other vector not liear with $f$, 
+    there is $D$ such that $g \notin  (\mathfrak{m}_{p,D}/\mathfrak{m}_{p,D}^{2})^{*}$, which means that $D=(f)$ locally. So elements of $s_p$ span $\mathfrak{m}_p\mathcal{L} _{p}/\mathfrak{m}^{2}_p\mathcal{L} _{p}$. 
+    For the converse, it is similar. 
+    \item Projective bundle of dimension 2 over $\mathbb{P} ^{1}$: they are $\mathbf{Proj\ }(S(\mathcal{O} (m)\oplus \mathcal{O} (n)))$ called Hirzebruch surfaces. Here surfaces of $\mathcal{O} (m+k)\oplus \mathcal{O} (n+k)$ is isormorphic to 
+    the surface of $\mathcal{O} (m)\oplus \mathcal{O} (n)$, since for any vector space $V$, and one dimensional space $L$, there is a canonical isomorphism $\mathbb{P} (V)\simeq \mathbb{P} (V\otimes L)$. 
+
+\end{enumerate}
+\subsection{Solution to exercises}
+\begin{problem}
+    Since $f: \mathcal{L} \to \mathcal{M} $ is surjective, so $\mathcal{L} _{p}\to \mathcal{M} _{p}$ is a surjective map of local rings for any $p\in X$. 
+    Both of them are invertible, so we get a surjective map $\mathcal{O} _{p}\to \mathcal{O} _{p}$, and $\mathcal{O} _{p}/\mathrm{ker}\simeq \mathcal{O} _{p}$ so $\mathrm{ker}=0$ and $f$ is an isomorphism. 
+\end{problem}
+
+\begin{problem}
+    Since $\{s_0,\ldots, s_n\}$ generate $V$, we can assume $\{t_0,\ldots, t_n\}$ also generate $V$, let $\{x_i\}$ be coordinates of $\mathbb{P} _{k}^{n}$ and 
+    $\{y_i\}$ be that of $\mathbb{P} _{k}^{m}$ so $\phi^{*}(x_i)=s_i$ and $\psi^{*}(y_i)=t_i$. But $y_1,\ldots, y_n$ generate the $\mathcal{O} (1)$ on $\mathbb{P} _{k}^{m}\backslash L$, 
+    where $L=\{(0:\cdots: 0: y_{n+1}: \cdots: y_m)\}$, so $L\simeq \mathbb{P} ^{m-n-1}_{k}$, and we get morphism $f: \mathbb{P} ^{m}_{k}\backslash L\to \mathbb{P}_{K}^{n}$ such that 
+    $f^{*}(x_i^{'})=y_i$. Then by an automorphism of $\mathbb{P}_{K}^{n}$, we may assume $x^{'}=x_i$, so by uniqueness of morphism, $f\circ \psi=\phi$. 
+\end{problem}
+
+\begin{problem}
+    \begin{enumerate}[(a)]
+        \item We have $\phi^{*}\mathcal{O} (1)$ be an invertible sheaf on $\mathbb{P} _{k}^{n}$, so $\phi^{*}\mathcal{O} (1)\simeq \mathcal{O} (l)$ for some $l\in \mathbb{Z} $, but it has global sections, so
+        $l\geqslant 0$. If $l=0$, then the global section is of dimension 1, so $\phi(\mathbb{P} _{k}^{n})$ is a point. If $l>0$, then it needs at least $n+1$ elements to 
+        generate, so $m\geqslant n$. 
+    \end{enumerate}
+\end{problem}
+
+\end{document}

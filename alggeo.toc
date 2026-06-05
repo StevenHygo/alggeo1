@@ -1,0 +1,34 @@
+\contentsline {part}{\tocpart {Part}{1}{Varieties}}{1}{part.1}%
+\contentsline {section}{\tocsection {}{1}{Affine Varieties}}{1}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Remarks on contexts}}{1}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Solution to exercises}}{2}{subsection.1.2}%
+\contentsline {section}{\tocsection {}{2}{Projective varieties}}{3}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Remarks on contexts}}{3}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Solution to exercises}}{3}{subsection.2.2}%
+\contentsline {section}{\tocsection {}{3}{Morphisms}}{3}{section.3}%
+\contentsline {section}{\tocsection {}{4}{Rational Maps}}{3}{section.4}%
+\contentsline {section}{\tocsection {}{5}{Nonsingular Varieties}}{3}{section.5}%
+\contentsline {section}{\tocsection {}{6}{Nonsingular Curves}}{3}{section.6}%
+\contentsline {section}{\tocsection {}{7}{Intersections in Projective Space}}{3}{section.7}%
+\contentsline {part}{\tocpart {Part}{2}{Schemes}}{3}{part.2}%
+\contentsline {section}{\tocsection {}{1}{Sheaves}}{3}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Remarks on contexts}}{3}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Solution to exercises}}{4}{subsection.1.2}%
+\contentsline {section}{\tocsection {}{2}{Schemes}}{8}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Remarks on contexts}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Solution to exercises}}{8}{subsection.2.2}%
+\contentsline {section}{\tocsection {}{3}{First Properties of Schemes}}{12}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Remark on contexts}}{12}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Solution to exercises}}{14}{subsection.3.2}%
+\contentsline {section}{\tocsection {}{4}{Separated and Proper Morphisms}}{20}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Remark on contexts}}{20}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Solution to exercises}}{20}{subsection.4.2}%
+\contentsline {section}{\tocsection {}{5}{Sheaves of Modules}}{23}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Remarks on contexts}}{23}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Solution to exercises}}{24}{subsection.5.2}%
+\contentsline {section}{\tocsection {}{6}{Divisors}}{27}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Remarks on contexts}}{27}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Solution to exercises}}{27}{subsection.6.2}%
+\contentsline {section}{\tocsection {}{7}{Projective Morphisms}}{27}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Remarks on contexts}}{27}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Solution to exercises}}{28}{subsection.7.2}%
